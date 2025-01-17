@@ -32,6 +32,7 @@ lib_fixups: lib_fixups_user_type = {
     ('libtflite_mtk',
      'vendor.mediatek.hardware.apuware.utils-V1-ndk',
      'vendor.mediatek.hardware.apuware.utils@2.0',
+     'vendor.mediatek.hardware.camera.isphal-V1-ndk',
      'vendor.mediatek.hardware.videotelephony-V1-ndk'): lib_fixup_vendor_suffix,
 }
 
@@ -223,6 +224,14 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/init/tee-supplicant.rc': blob_fixup()
         .regex_replace('chown system system /dev/ufs-bsg0', 'chown root system /dev/ufs-bsg0'),
 
+    ('system_ext/lib64/libcamera_algoup_jni.xiaomi.so',
+     'system_ext/lib64/libcamera_mianode_jni.xiaomi.so',
+     'system_ext/lib64/libcamera_ispinterface_jni.xiaomi.so'): blob_fixup()
+        .add_needed('libgui_shim_miuicamera.so')
+        .binary_regex_replace(b'\x08\xad\x40\xf9', b'\x08\xa9\x40\xf9'),
+
+     'system_ext/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
+        .apktool_patch('blob-patches/MIUICamera/'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
