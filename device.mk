@@ -405,3 +405,6 @@ $(call inherit-product, vendor/xiaomi/duchamp/duchamp-vendor.mk)
 
 # Sign-Keys
 $(call inherit-product, vendor/lineage-priv/keys/keys.mk)
+
+# MTK GED
+$(call soong_config_set_bool,libgui,support_mtk_ged_kpi,true)
