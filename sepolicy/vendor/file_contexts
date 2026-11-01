@@ -46,3 +46,6 @@
 
 # Charge Limit
 /sys/class/power_supply/battery/constant_charge_current                                                u:object_r:sysfs_pwrinfo:s0
+
+# Camera
+/data/vendor/camera(/.*)?                                                                              u:object_r:vendor_camera_data_file:s0
