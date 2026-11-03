@@ -434,3 +434,9 @@ $(call inherit-product, vendor/lineage-priv/keys/keys.mk)
 
 # MTK GED
 $(call soong_config_set_bool,libgui,support_mtk_ged_kpi,true)
+
+# Dolby
+ifeq ($(TARGET_INCLUDES_DOLBY),true)
+$(call inherit-product-if-exists, hardware/dolby/dolby.mk)
+$(call soong_config_set,codec2,target_ships_dolby,true)
+endif
