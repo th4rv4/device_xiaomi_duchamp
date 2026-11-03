@@ -6,7 +6,7 @@
 
     <Preference
         android:key="turbo_top_intro"
-        android:layout="@layout/xp_preference_top_intro"
+        settings:layout="@layout/xp_preference_top_intro"
         android:title="@string/turbo_charge_summary"
         android:selectable="false" />
 
@@ -29,6 +29,6 @@
         android:key="bypass_charging_enable"
         android:title="@string/bypass_charging_title"
         android:summary="@string/bypass_charging_summary"
-        android:icon="@drawable/ic_m3_verified"
+        android:icon="@drawable/ic_bypass_charging_tile"
         android:persistent="false" />
 </PreferenceScreen>

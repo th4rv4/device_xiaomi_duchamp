@@ -19,4 +19,10 @@
     <color name="m3_surface_container">@android:color/system_neutral2_800</color>
     <color name="m3_surface_container_high">@android:color/system_neutral2_700</color>
 
+    <color name="m3_on_primary">@android:color/system_accent1_800</color>
+    <color name="m3_tertiary_container">@android:color/system_accent3_700</color>
+    <color name="m3_on_tertiary_container">@android:color/system_accent3_100</color>
+    <color name="m3_surface_container_low">@android:color/system_neutral2_900</color>
+    <color name="m3_surface_container_highest">@android:color/system_neutral2_600</color>
+
 </resources>

@@ -17,100 +17,122 @@
         android:orientation="vertical"
         android:paddingStart="@dimen/m3_space_l"
         android:paddingEnd="@dimen/m3_space_l"
-        android:paddingTop="@dimen/m3_space_l"
-        android:paddingBottom="140dp">
+        android:paddingTop="@dimen/m3_space_s"
+        android:paddingBottom="@dimen/m3_space_xl">
 
         <TextView
             android:id="@+id/home_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:textAlignment="center"
+            android:paddingStart="@dimen/m3_space_s"
+            android:paddingEnd="@dimen/m3_space_s"
+            android:paddingTop="@dimen/m3_space_m"
             android:text="@string/app_name"
-            android:textSize="@dimen/header_title_size"
-            android:fontFamily="sans-serif-medium"
-            android:textColor="?android:attr/textColorPrimary" />
+            android:textAppearance="@style/TextAppearance.XiaomiParts.Headline" />
 
         <TextView
             android:id="@+id/home_subtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:textAlignment="center"
+            android:paddingStart="@dimen/m3_space_s"
+            android:paddingEnd="@dimen/m3_space_s"
             android:layout_marginTop="2dp"
             android:text="@string/home_subtitle"
-            android:textSize="14sp"
+            android:textSize="15sp"
             android:textColor="?android:attr/textColorSecondary" />
 
         <Space
             android:layout_width="match_parent"
             android:layout_height="@dimen/m3_space_xl" />
 
-        <LinearLayout
+        <FrameLayout
+            android:id="@+id/card_thermal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:baselineAligned="false">
+            android:minHeight="@dimen/home_hero_min_height"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/m3_card_hero_background">
 
-            <FrameLayout
-                android:id="@+id/card_thermal"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:minHeight="@dimen/home_card_min_height"
-                android:clickable="true"
-                android:focusable="true"
-                android:background="@drawable/m3_card_background">
+                android:orientation="vertical"
+                android:padding="@dimen/m3_space_xl">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="top"
-                    android:padding="@dimen/m3_space_xl">
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
 
                     <FrameLayout
+                        android:id="@+id/home_thermal_chip"
                         android:layout_width="@dimen/home_icon_chip"
                         android:layout_height="@dimen/home_icon_chip"
-                        android:background="@drawable/bg_icon_chip_rounded">
+                        android:background="@drawable/bg_icon_chip_primary">
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:id="@+id/iv_thermal_icon"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
                             android:layout_gravity="center"
-                            android:src="@drawable/ic_thermal_tile"
-                            android:tint="?android:attr/colorControlNormal"
+                            android:src="@drawable/ic_thermal_default"
+                            android:tint="@color/m3_on_primary"
                             android:importantForAccessibility="no" />
 
                     </FrameLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/m3_space_l"
-                        android:text="@string/home_card_thermal_title"
-                        android:textSize="15sp"
-                        android:fontFamily="sans-serif-medium"
-                        android:textColor="?android:attr/textColorPrimary" />
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
 
-                    <TextView
-                        android:id="@+id/tv_thermal_status"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:textSize="13sp"
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:maxLines="1"
-                        android:ellipsize="end"
-                        android:text="@string/thermalprofile_default" />
+                    <ImageView
+                        android:id="@+id/iv_thermal_arrow"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_m3_arrow_outward"
+                        android:tint="@color/m3_on_primary_container"
+                        android:importantForAccessibility="no" />
 
                 </LinearLayout>
 
-            </FrameLayout>
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/m3_space_xl" />
 
-            <Space
-                android:layout_width="@dimen/m3_space_m"
-                android:layout_height="1dp" />
+                <TextView
+                    android:id="@+id/tv_thermal_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.75"
+                    android:text="@string/home_card_thermal_title"
+                    android:textAppearance="@style/TextAppearance.XiaomiParts.Label"
+                    android:textColor="@color/m3_on_primary_container" />
+
+                <TextView
+                    android:id="@+id/tv_thermal_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textSize="30sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/m3_on_primary_container"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="@string/thermalprofile_default" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="@dimen/m3_tile_gap"
+            android:baselineAligned="false">
 
             <FrameLayout
                 android:id="@+id/card_charging"
@@ -126,29 +148,49 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:gravity="top"
-                    android:padding="@dimen/m3_space_xl">
+                    android:padding="@dimen/m3_space_l">
 
-                    <FrameLayout
-                        android:layout_width="@dimen/home_icon_chip"
-                        android:layout_height="@dimen/home_icon_chip"
-                        android:background="@drawable/bg_icon_chip_rounded">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <FrameLayout
+                            android:layout_width="@dimen/home_icon_chip"
+                            android:layout_height="@dimen/home_icon_chip"
+                            android:background="@drawable/bg_icon_chip_rounded">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_m3_bolt"
+                                android:tint="@color/m3_on_secondary_container"
+                                android:importantForAccessibility="no" />
+
+                        </FrameLayout>
+
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
 
                         <ImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_m3_bolt"
+                            android:src="@drawable/ic_m3_arrow_outward"
+                            android:tint="@color/m3_on_surface_variant"
                             android:importantForAccessibility="no" />
 
-                    </FrameLayout>
+                    </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/m3_space_l"
                         android:text="@string/home_card_charging_title"
-                        android:textSize="15sp"
+                        android:textSize="16sp"
                         android:fontFamily="sans-serif-medium"
                         android:textColor="?android:attr/textColorPrimary" />
 
@@ -159,7 +201,7 @@
                         android:layout_marginTop="2dp"
                         android:textSize="13sp"
                         android:textColor="?android:attr/textColorSecondary"
-                        android:maxLines="1"
+                        android:maxLines="2"
                         android:ellipsize="end"
                         android:text="@string/home_charging_off" />
 
@@ -167,14 +209,9 @@
 
             </FrameLayout>
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="@dimen/m3_space_m"
-            android:baselineAligned="false">
+            <Space
+                android:layout_width="@dimen/m3_tile_gap"
+                android:layout_height="1dp" />
 
             <FrameLayout
                 android:id="@+id/card_cores"
@@ -190,29 +227,49 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:gravity="top"
-                    android:padding="@dimen/m3_space_xl">
+                    android:padding="@dimen/m3_space_l">
 
-                    <FrameLayout
-                        android:layout_width="@dimen/home_icon_chip"
-                        android:layout_height="@dimen/home_icon_chip"
-                        android:background="@drawable/bg_icon_chip_rounded">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <FrameLayout
+                            android:layout_width="@dimen/home_icon_chip"
+                            android:layout_height="@dimen/home_icon_chip"
+                            android:background="@drawable/bg_icon_chip_rounded">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_nav_cpu"
+                                android:tint="@color/m3_on_secondary_container"
+                                android:importantForAccessibility="no" />
+
+                        </FrameLayout>
+
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
 
                         <ImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_nav_cpu"
+                            android:src="@drawable/ic_m3_arrow_outward"
+                            android:tint="@color/m3_on_surface_variant"
                             android:importantForAccessibility="no" />
 
-                    </FrameLayout>
+                    </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/m3_space_l"
                         android:text="@string/home_card_cores_title"
-                        android:textSize="15sp"
+                        android:textSize="16sp"
                         android:fontFamily="sans-serif-medium"
                         android:textColor="?android:attr/textColorPrimary" />
 
@@ -223,7 +280,7 @@
                         android:layout_marginTop="2dp"
                         android:textSize="13sp"
                         android:textColor="?android:attr/textColorSecondary"
-                        android:maxLines="1"
+                        android:maxLines="2"
                         android:ellipsize="end"
                         android:text="@string/home_tap_hint" />
 
@@ -231,47 +288,55 @@
 
             </FrameLayout>
 
-            <Space
-                android:layout_width="@dimen/m3_space_m"
-                android:layout_height="1dp" />
+        </LinearLayout>
 
-            <FrameLayout
-                android:id="@+id/card_perapp"
-                android:layout_width="0dp"
+        <FrameLayout
+            android:id="@+id/card_perapp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/m3_tile_gap"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/m3_tile_background">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:minHeight="@dimen/home_card_min_height"
-                android:clickable="true"
-                android:focusable="true"
-                android:background="@drawable/m3_card_background">
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:minHeight="76dp"
+                android:paddingStart="@dimen/m3_space_l"
+                android:paddingEnd="@dimen/m3_space_l"
+                android:paddingTop="@dimen/m3_space_m"
+                android:paddingBottom="@dimen/m3_space_m">
+
+                <FrameLayout
+                    android:layout_width="@dimen/home_icon_chip"
+                    android:layout_height="@dimen/home_icon_chip"
+                    android:background="@drawable/bg_icon_chip_rounded">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_m3_apps"
+                        android:tint="@color/m3_on_secondary_container"
+                        android:importantForAccessibility="no" />
+
+                </FrameLayout>
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="top"
-                    android:padding="@dimen/m3_space_xl">
-
-                    <FrameLayout
-                        android:layout_width="@dimen/home_icon_chip"
-                        android:layout_height="@dimen/home_icon_chip"
-                        android:background="@drawable/bg_icon_chip_rounded">
-
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_m3_apps"
-                            android:importantForAccessibility="no" />
-
-                    </FrameLayout>
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/m3_space_l"
+                    android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/m3_space_l"
                         android:text="@string/home_card_perapp_title"
-                        android:textSize="15sp"
+                        android:textSize="16sp"
                         android:fontFamily="sans-serif-medium"
                         android:textColor="?android:attr/textColorPrimary" />
 
@@ -288,26 +353,36 @@
 
                 </LinearLayout>
 
-            </FrameLayout>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_m3_chevron"
+                    android:tint="@color/m3_on_surface_variant"
+                    android:importantForAccessibility="no" />
 
-        </LinearLayout>
+            </LinearLayout>
+
+        </FrameLayout>
 
         <FrameLayout
             android:id="@+id/card_touch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/m3_space_m"
-            android:minHeight="@dimen/home_card_min_height"
+            android:layout_marginTop="@dimen/m3_tile_gap"
             android:clickable="true"
             android:focusable="true"
-            android:background="@drawable/m3_card_background">
+            android:background="@drawable/m3_tile_background">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:padding="@dimen/m3_space_xl">
+                android:minHeight="76dp"
+                android:paddingStart="@dimen/m3_space_l"
+                android:paddingEnd="@dimen/m3_space_l"
+                android:paddingTop="@dimen/m3_space_m"
+                android:paddingBottom="@dimen/m3_space_m">
 
                 <FrameLayout
                     android:layout_width="@dimen/home_icon_chip"
@@ -315,10 +390,11 @@
                     android:background="@drawable/bg_icon_chip_rounded">
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:layout_gravity="center"
                         android:src="@drawable/ic_touch_sampling_tile"
+                        android:tint="@color/m3_on_secondary_container"
                         android:importantForAccessibility="no" />
 
                 </FrameLayout>
@@ -334,7 +410,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/home_card_touch_title"
-                        android:textSize="15sp"
+                        android:textSize="16sp"
                         android:fontFamily="sans-serif-medium"
                         android:textColor="?android:attr/textColorPrimary" />
 
@@ -355,6 +431,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_m3_chevron"
+                    android:tint="@color/m3_on_surface_variant"
                     android:importantForAccessibility="no" />
 
             </LinearLayout>

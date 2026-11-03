@@ -82,6 +82,7 @@ class PillNavBarView @JvmOverloads constructor(
             minimumHeight = itemHeight
             isClickable = true
             isFocusable = true
+            contentDescription = label
             foreground = makeRippleMask()
             setOnClickListener { select(id, fromUser = true) }
         }
@@ -151,7 +152,7 @@ class PillNavBarView @JvmOverloads constructor(
         val childCount = items.size
         if (childCount == 0) return
 
-        val selectedWeight = 1.7f
+        val selectedWeight = 1f
         val restWeight = ((childCount * 1f) - selectedWeight) / (childCount - 1).coerceAtLeast(1)
 
         items.forEach { item ->
@@ -190,7 +191,7 @@ class PillNavBarView @JvmOverloads constructor(
                     context, R.drawable.bg_nav_item_selected)
                 icon.imageTintList = android.content.res.ColorStateList.valueOf(activeIconColor)
                 label.setTextColor(activeIconColor)
-                label.visibility = VISIBLE
+                label.visibility = GONE
             } else {
                 itemView.background = null
                 icon.imageTintList = android.content.res.ColorStateList.valueOf(idleIconColor)

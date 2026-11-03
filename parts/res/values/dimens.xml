@@ -8,16 +8,16 @@
     <dimen name="m3_space_xl">24dp</dimen>
     <dimen name="m3_space_xxl">32dp</dimen>
 
-    <dimen name="m3_corner_card">24dp</dimen>
-    <dimen name="m3_corner_hero">28dp</dimen>
-    <dimen name="m3_icon_chip_size">64dp</dimen>
-    <dimen name="m3_mode_card_height">76dp</dimen>
+    <dimen name="m3_corner_card">28dp</dimen>
+    <dimen name="m3_corner_hero">36dp</dimen>
+    <dimen name="m3_icon_chip_size">72dp</dimen>
+    <dimen name="m3_mode_card_height">104dp</dimen>
 
     <dimen name="m3_pref_padding_h">16dp</dimen>
-    <dimen name="m3_pref_min_height">64dp</dimen>
-    <dimen name="m3_pref_icon_chip">40dp</dimen>
+    <dimen name="m3_pref_min_height">68dp</dimen>
+    <dimen name="m3_pref_icon_chip">44dp</dimen>
     <dimen name="m3_pref_icon_size">24dp</dimen>
-    <dimen name="m3_pref_category_padding_top">28dp</dimen>
+    <dimen name="m3_pref_category_padding_top">24dp</dimen>
     <dimen name="m3_pref_category_padding_bottom">8dp</dimen>
 
     <dimen name="m3_icon_button_size">40dp</dimen>
@@ -28,24 +28,31 @@
     <dimen name="m3_slider_thumb_height">36dp</dimen>
     <dimen name="m3_slider_thumb_radius">3dp</dimen>
 
-    <dimen name="header_title_size">36sp</dimen>
-    <dimen name="nav_pill_margin_h">20dp</dimen>
-    <dimen name="nav_pill_margin_bottom">14dp</dimen>
-    <dimen name="nav_pill_padding_h">10dp</dimen>
+    <dimen name="header_title_size">34sp</dimen>
+    <dimen name="nav_pill_margin_h">16dp</dimen>
+    <dimen name="nav_pill_margin_bottom">12dp</dimen>
+    <dimen name="nav_pill_padding_h">8dp</dimen>
     <dimen name="nav_pill_padding_v">8dp</dimen>
-    <dimen name="nav_pill_elevation">10dp</dimen>
-    <dimen name="nav_pill_radius">34dp</dimen>
-    <dimen name="nav_item_height">46dp</dimen>
-    <dimen name="nav_item_radius">23dp</dimen>
+    <dimen name="nav_pill_elevation">6dp</dimen>
+    <dimen name="nav_pill_radius">36dp</dimen>
+    <dimen name="nav_item_height">52dp</dimen>
+    <dimen name="nav_item_radius">26dp</dimen>
     <dimen name="nav_item_gap">4dp</dimen>
     <dimen name="nav_icon_size">22dp</dimen>
     <dimen name="nav_label_margin_start">6dp</dimen>
     <dimen name="nav_label_text_size">12sp</dimen>
     <dimen name="nav_content_padding_h">12dp</dimen>
 
-    <dimen name="home_card_min_height">128dp</dimen>
-    <dimen name="home_icon_chip">38dp</dimen>
+    <dimen name="home_card_min_height">132dp</dimen>
+    <dimen name="home_icon_chip">44dp</dimen>
 
-    <dimen name="perapp_search_height">46dp</dimen>
+    <dimen name="perapp_search_height">52dp</dimen>
+
+    <dimen name="m3_corner_tile">20dp</dimen>
+    <dimen name="m3_tile_gap">8dp</dimen>
+    <dimen name="m3_pref_tile_margin_h">16dp</dimen>
+    <dimen name="m3_pref_tile_margin_v">4dp</dimen>
+    <dimen name="m3_page_title_padding_h">24dp</dimen>
+    <dimen name="home_hero_min_height">168dp</dimen>
 
 </resources>

@@ -2,13 +2,13 @@
 <resources>
 
     <style name="TextAppearance.XiaomiParts.Display" parent="@android:style/TextAppearance.Material.Display1">
-        <item name="android:textSize">36sp</item>
+        <item name="android:textSize">40sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>
     </style>
 
     <style name="TextAppearance.XiaomiParts.Title" parent="@android:style/TextAppearance.Material.Subhead">
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">17sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>
     </style>
@@ -24,11 +24,22 @@
     </style>
 
     <style name="TextAppearance.XiaomiParts.Label" parent="@android:style/TextAppearance.Material.Caption">
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">13sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:letterSpacing">0.08</item>
-        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.02</item>
         <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+
+    <style name="TextAppearance.XiaomiParts.Headline" parent="@android:style/TextAppearance.Material.Headline">
+        <item name="android:textSize">@dimen/header_title_size</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+
+    <style name="TextAppearance.XiaomiParts.Headline.Small" parent="TextAppearance.XiaomiParts.Headline">
+        <item name="android:textSize">22sp</item>
+        <item name="android:letterSpacing">0</item>
     </style>
 
     <style name="PreferenceTheme.XiaomiParts.M3" parent="@style/PreferenceThemeOverlay.v14.Material">
@@ -44,6 +55,7 @@
 
     <style name="Preference.XiaomiParts.M3" parent="@style/Preference.Material">
         <item name="layout">@layout/xp_preference_material</item>
+        <item name="iconSpaceReserved">false</item>
     </style>
 
     <style name="Preference.Category.XiaomiParts.M3" parent="@style/Preference.Category.Material">
@@ -52,26 +64,32 @@
 
     <style name="Preference.CheckBoxPreference.XiaomiParts.M3" parent="@style/Preference.CheckBoxPreference.Material">
         <item name="layout">@layout/xp_preference_material</item>
+        <item name="iconSpaceReserved">false</item>
     </style>
 
     <style name="Preference.SwitchPreference.XiaomiParts.M3" parent="@style/Preference.SwitchPreference.Material">
         <item name="layout">@layout/xp_preference_material</item>
+        <item name="iconSpaceReserved">false</item>
     </style>
 
     <style name="Preference.SwitchPreferenceCompat.XiaomiParts.M3" parent="@style/Preference.SwitchPreferenceCompat.Material">
         <item name="layout">@layout/xp_preference_material</item>
+        <item name="iconSpaceReserved">false</item>
     </style>
 
     <style name="Preference.DialogPreference.XiaomiParts.M3" parent="@style/Preference.DialogPreference.Material">
         <item name="layout">@layout/xp_preference_material</item>
+        <item name="iconSpaceReserved">false</item>
     </style>
 
     <style name="Preference.EditTextPreference.XiaomiParts.M3" parent="@style/Preference.DialogPreference.Material">
         <item name="layout">@layout/xp_preference_material</item>
+        <item name="iconSpaceReserved">false</item>
     </style>
 
     <style name="Preference.DropDown.XiaomiParts.M3" parent="@style/Preference.DropDown.Material">
         <item name="layout">@layout/xp_preference_material</item>
+        <item name="iconSpaceReserved">false</item>
     </style>
 
     <style name="Widget.XiaomiParts.SeekBar.M3" parent="@android:style/Widget.Material.SeekBar">

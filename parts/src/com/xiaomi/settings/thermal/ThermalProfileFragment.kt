@@ -54,34 +54,6 @@ class ThermalProfileFragment : Fragment(),
     private lateinit var mSwitchPerApp: Switch
     private lateinit var mTvPerAppCount: TextView
 
-    private val profileContainers = mapOf(
-        THERMAL_PROFILE_DEFAULT      to R.color.thermal_mode_default_container,
-        THERMAL_PROFILE_MPERFORMANCE to R.color.thermal_mode_performance_container,
-        THERMAL_PROFILE_MBATTERY     to R.color.thermal_mode_battery_container,
-        THERMAL_PROFILE_MGAME        to R.color.thermal_mode_game_container
-    )
-
-    private val profileOnColors = mapOf(
-        THERMAL_PROFILE_DEFAULT      to R.color.thermal_mode_default_on,
-        THERMAL_PROFILE_MPERFORMANCE to R.color.thermal_mode_performance_on,
-        THERMAL_PROFILE_MBATTERY     to R.color.thermal_mode_battery_on,
-        THERMAL_PROFILE_MGAME        to R.color.thermal_mode_game_on
-    )
-
-    private val profileNames = mapOf(
-        THERMAL_PROFILE_DEFAULT      to R.string.thermalprofile_default,
-        THERMAL_PROFILE_MPERFORMANCE to R.string.thermalprofile_performance,
-        THERMAL_PROFILE_MBATTERY     to R.string.thermalprofile_battery,
-        THERMAL_PROFILE_MGAME        to R.string.thermalprofile_game
-    )
-
-    private val profileIcons = mapOf(
-        THERMAL_PROFILE_DEFAULT      to R.drawable.ic_thermal_default,
-        THERMAL_PROFILE_MPERFORMANCE to R.drawable.ic_thermal_performance,
-        THERMAL_PROFILE_MBATTERY     to R.drawable.ic_thermal_battery,
-        THERMAL_PROFILE_MGAME        to R.drawable.ic_thermal_gaming
-    )
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -180,7 +152,7 @@ class ThermalProfileFragment : Fragment(),
 
     override fun onSharedPreferenceChanged(prefs: SharedPreferences, key: String?) {
         if (key == PREF_THERMAL_PROFILE) {
-            val profile = prefs.getString(PREF_THERMAL_PROFILE, THERMAL_PROFILE_DEFAULT.toString())
+        val profile = prefs.getString(PREF_THERMAL_PROFILE, THERMAL_PROFILE_DEFAULT.toString())
                 ?.toIntOrNull() ?: THERMAL_PROFILE_DEFAULT
             updateUi(profile)
         }
@@ -234,14 +206,14 @@ class ThermalProfileFragment : Fragment(),
             setColor((onColor and 0x00FFFFFF) or ICON_CHIP_SCRIM_ALPHA)
         }
 
-        val surfaceContainer = ContextCompat.getColor(activity, R.color.m3_surface_container)
+        val surfaceContainer = ContextCompat.getColor(activity, R.color.m3_surface_container_high)
         val outlineVariant = ContextCompat.getColor(activity, R.color.m3_outline_variant)
         val onSurface = ContextCompat.getColor(activity, R.color.m3_on_surface)
         val onSurfaceVariant = ContextCompat.getColor(activity, R.color.m3_on_surface_variant)
 
         val cardRadius = resources.getDimensionPixelSize(R.dimen.m3_corner_card)
         val selectedStroke = (density * 2).toInt()
-        val idleStroke = (density * 1).toInt()
+        val idleStroke = 0
 
         mCards.forEach { (profile, modeCard) ->
             val selected = profile == activeProfile
@@ -278,7 +250,7 @@ class ThermalProfileFragment : Fragment(),
     }
 
     companion object {
-        private const val ICON_CHIP_SCRIM_ALPHA = 0x2E000000
+        const val ICON_CHIP_SCRIM_ALPHA = 0x2E000000
         private const val CARD_RIPPLE_ALPHA = 0x33000000
 
         const val THERMAL_PROFILE_PATH         = "/sys/class/thermal/thermal_message/sconfig"
@@ -288,5 +260,33 @@ class ThermalProfileFragment : Fragment(),
         const val THERMAL_PROFILE_MPERFORMANCE = 18
         const val THERMAL_PROFILE_MBATTERY     = 700
         const val THERMAL_PROFILE_MGAME        = 19
+
+        val profileContainers = mapOf(
+            THERMAL_PROFILE_DEFAULT      to R.color.thermal_mode_default_container,
+            THERMAL_PROFILE_MPERFORMANCE to R.color.thermal_mode_performance_container,
+            THERMAL_PROFILE_MBATTERY     to R.color.thermal_mode_battery_container,
+            THERMAL_PROFILE_MGAME        to R.color.thermal_mode_game_container
+        )
+
+        val profileOnColors = mapOf(
+            THERMAL_PROFILE_DEFAULT      to R.color.thermal_mode_default_on,
+            THERMAL_PROFILE_MPERFORMANCE to R.color.thermal_mode_performance_on,
+            THERMAL_PROFILE_MBATTERY     to R.color.thermal_mode_battery_on,
+            THERMAL_PROFILE_MGAME        to R.color.thermal_mode_game_on
+        )
+
+        val profileNames = mapOf(
+            THERMAL_PROFILE_DEFAULT      to R.string.thermalprofile_default,
+            THERMAL_PROFILE_MPERFORMANCE to R.string.thermalprofile_performance,
+            THERMAL_PROFILE_MBATTERY     to R.string.thermalprofile_battery,
+            THERMAL_PROFILE_MGAME        to R.string.thermalprofile_game
+        )
+
+        val profileIcons = mapOf(
+            THERMAL_PROFILE_DEFAULT      to R.drawable.ic_thermal_default,
+            THERMAL_PROFILE_MPERFORMANCE to R.drawable.ic_thermal_performance,
+            THERMAL_PROFILE_MBATTERY     to R.drawable.ic_thermal_battery,
+            THERMAL_PROFILE_MGAME        to R.drawable.ic_thermal_gaming
+        )
     }
 }

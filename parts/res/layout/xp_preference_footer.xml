@@ -4,15 +4,15 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:gravity="top"
-    android:paddingStart="@dimen/m3_pref_padding_h"
-    android:paddingEnd="@dimen/m3_pref_padding_h"
-    android:paddingTop="@dimen/m3_space_s"
+    android:paddingStart="@dimen/m3_page_title_padding_h"
+    android:paddingEnd="@dimen/m3_page_title_padding_h"
+    android:paddingTop="@dimen/m3_space_l"
     android:paddingBottom="@dimen/m3_space_xl">
 
     <ImageView
         android:layout_width="20dp"
         android:layout_height="20dp"
-        android:layout_marginTop="2dp"
+        android:layout_marginTop="1dp"
         android:layout_marginEnd="@dimen/m3_space_m"
         android:src="@drawable/ic_m3_info"
         android:scaleType="fitCenter"
@@ -21,7 +21,7 @@
 
     <TextView
         android:id="@android:id/title"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:textSize="14sp"

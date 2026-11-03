@@ -8,11 +8,18 @@ package com.xiaomi.settings.ui
 import android.app.Fragment
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
+
+import androidx.core.content.ContextCompat
 
 import androidx.preference.PreferenceManager
 
@@ -37,6 +44,11 @@ class HomeFragment : Fragment() {
     private lateinit var prefs: SharedPreferences
 
     private lateinit var tvThermalStatus: TextView
+    private lateinit var tvThermalLabel: TextView
+    private lateinit var cardThermal: View
+    private lateinit var thermalChip: View
+    private lateinit var ivThermalIcon: ImageView
+    private lateinit var ivThermalArrow: ImageView
     private lateinit var tvChargingStatus: TextView
     private lateinit var tvCoresStatus: TextView
     private lateinit var tvPerAppStatus: TextView
@@ -66,6 +78,11 @@ class HomeFragment : Fragment() {
         prefs = PreferenceManager.getDefaultSharedPreferences(activity)
 
         tvThermalStatus = view.findViewById(R.id.tv_thermal_status)
+        tvThermalLabel = view.findViewById(R.id.tv_thermal_label)
+        cardThermal = view.findViewById(R.id.card_thermal)
+        thermalChip = view.findViewById(R.id.home_thermal_chip)
+        ivThermalIcon = view.findViewById(R.id.iv_thermal_icon)
+        ivThermalArrow = view.findViewById(R.id.iv_thermal_arrow)
         tvChargingStatus = view.findViewById(R.id.tv_charging_status)
         tvCoresStatus = view.findViewById(R.id.tv_cores_status)
         tvPerAppStatus = view.findViewById(R.id.tv_perapp_status)
@@ -108,6 +125,7 @@ class HomeFragment : Fragment() {
                 getString(R.string.thermalprofile_game)
             else -> getString(R.string.thermalprofile_unknown)
         }
+        applyThermalTint(profile)
 
         val turbo = prefs.getBoolean(TurboChargingFragment.PREF_TURBO_ENABLED, false)
         val bypassState = readBypassState()
@@ -148,6 +166,35 @@ class HomeFragment : Fragment() {
         }
     }
 
+    /** Paints the hero card with the same per-profile palette as the Thermal page's current-mode card. */
+    private fun applyThermalTint(profile: Int) {
+        val ctx = activity ?: return
+        val container = ContextCompat.getColor(ctx,
+            ThermalProfileFragment.profileContainers[profile]
+                ?: R.color.thermal_mode_default_container)
+        val onColor = ContextCompat.getColor(ctx,
+            ThermalProfileFragment.profileOnColors[profile]
+                ?: R.color.thermal_mode_default_on)
+        val radius = resources.getDimensionPixelSize(R.dimen.m3_corner_hero).toFloat()
+
+        cardThermal.background = RippleDrawable(
+            ColorStateList.valueOf((onColor and 0x00FFFFFF) or HERO_RIPPLE_ALPHA),
+            GradientDrawable().apply { setColor(container); cornerRadius = radius },
+            GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = radius })
+
+        thermalChip.background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor((onColor and 0x00FFFFFF) or ThermalProfileFragment.ICON_CHIP_SCRIM_ALPHA)
+        }
+        ivThermalIcon.setImageResource(
+            ThermalProfileFragment.profileIcons[profile] ?: R.drawable.ic_thermal_default)
+        val tint = ColorStateList.valueOf(onColor)
+        ivThermalIcon.imageTintList = tint
+        ivThermalArrow.imageTintList = tint
+        tvThermalLabel.setTextColor(onColor)
+        tvThermalStatus.setTextColor(onColor)
+    }
+
     private fun isCoreOnline(core: Int): Boolean {
         return try {
             val path = "/sys/devices/system/cpu/cpu$core/online"
@@ -167,5 +214,9 @@ class HomeFragment : Fragment() {
         } catch (e: Exception) {
             null
         }
+    }
+
+    private companion object {
+        const val HERO_RIPPLE_ALPHA = 0x33000000
     }
 }

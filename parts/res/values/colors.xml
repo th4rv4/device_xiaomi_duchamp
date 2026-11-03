@@ -29,16 +29,22 @@
     <color name="thermal_mode_game_container">#EADDFF</color>
     <color name="thermal_mode_game_on">#21005D</color>
 
-    <color name="nav_pill_bg">@color/m3_surface_container_high</color>
-    <color name="nav_pill_stroke">@color/m3_outline_variant</color>
+    <color name="nav_pill_bg">@color/m3_surface_container_highest</color>
+    <color name="nav_pill_stroke">@android:color/transparent</color>
     <color name="nav_icon_idle">@color/m3_on_surface_variant</color>
-    <color name="nav_item_selected_bg">@color/m3_primary_container</color>
-    <color name="nav_item_selected_on">@color/m3_on_primary_container</color>
+    <color name="nav_item_selected_bg">@color/m3_primary</color>
+    <color name="nav_item_selected_on">@color/m3_on_primary</color>
     <color name="nav_item_ripple">#1F000000</color>
     <color name="nav_green">#3DDC84</color>
     <color name="nav_on_green">#08331A</color>
 
 
     <color name="ic_launcher_bg">#0E0F11</color>
+
+    <color name="m3_on_primary">#FFFFFF</color>
+    <color name="m3_tertiary_container">#FFD8E4</color>
+    <color name="m3_on_tertiary_container">#31111D</color>
+    <color name="m3_surface_container_low">#F7F2FA</color>
+    <color name="m3_surface_container_highest">#E6E0E9</color>
 
 </resources>

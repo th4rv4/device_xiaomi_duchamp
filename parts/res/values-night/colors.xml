@@ -30,4 +30,10 @@
     <color name="thermal_mode_game_on">#EADDFF</color>
     <color name="nav_item_ripple">#1FFFFFFF</color>
 
+    <color name="m3_on_primary">#381E72</color>
+    <color name="m3_tertiary_container">#633B48</color>
+    <color name="m3_on_tertiary_container">#FFD8E4</color>
+    <color name="m3_surface_container_low">#1D1B20</color>
+    <color name="m3_surface_container_highest">#36343B</color>
+
 </resources>

@@ -2,14 +2,18 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/m3_pref_tile_margin_h"
+    android:layout_marginEnd="@dimen/m3_pref_tile_margin_h"
+    android:layout_marginTop="@dimen/m3_pref_tile_margin_v"
+    android:layout_marginBottom="@dimen/m3_pref_tile_margin_v"
     android:minHeight="@dimen/m3_pref_min_height"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="@dimen/m3_pref_padding_h"
-    android:paddingEnd="@dimen/m3_pref_padding_h"
-    android:paddingTop="6dp"
-    android:paddingBottom="6dp"
-    android:background="?android:attr/selectableItemBackground"
+    android:paddingStart="@dimen/m3_space_l"
+    android:paddingEnd="@dimen/m3_space_l"
+    android:paddingTop="@dimen/m3_space_m"
+    android:paddingBottom="@dimen/m3_space_m"
+    android:background="@drawable/m3_tile_background"
     android:clipToPadding="false">
 
     <FrameLayout
@@ -40,7 +44,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp"
-            android:fontFamily="sans-serif"
+            android:fontFamily="sans-serif-medium"
             android:textColor="?android:attr/textColorPrimary"
             android:maxLines="2"
             android:ellipsize="end" />
