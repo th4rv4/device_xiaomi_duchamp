@@ -1,0 +1,55 @@
+/*
+ * SPDX-FileCopyrightText: The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.xiaomi.settings.turbocharging
+
+import android.app.Activity
+import android.os.Bundle
+import android.view.View
+import android.widget.ImageView
+import android.widget.TextView
+
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+
+import com.xiaomi.settings.R
+
+class PerAppBypassActivity : Activity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.isNavigationBarContrastEnforced = false
+
+        setContentView(R.layout.activity_per_app_thermal)
+        findViewById<TextView>(R.id.perapp_header_title).setText(R.string.perapp_bypass_title)
+
+        val root = findViewById<View>(R.id.perapp_root)
+        val header = findViewById<View>(R.id.perapp_header)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val systemBars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or
+                WindowInsetsCompat.Type.displayCutout())
+            header.setPadding(
+                header.paddingLeft,
+                systemBars.top + resources.getDimensionPixelSize(R.dimen.m3_space_m),
+                header.paddingRight,
+                header.paddingBottom)
+            root.setPadding(0, 0, 0, systemBars.bottom)
+            insets
+        }
+
+        findViewById<ImageView>(R.id.btn_back).setOnClickListener { finish() }
+
+        if (fragmentManager.findFragmentById(R.id.perapp_content) == null) {
+            fragmentManager
+                .beginTransaction()
+                .replace(R.id.perapp_content, PerAppBypassFragment())
+                .commit()
+        }
+    }
+}

@@ -16,6 +16,7 @@
 
 package com.xiaomi.settings.turbocharging;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -39,10 +40,12 @@ public class TurboChargingFragment extends PreferenceFragment implements Prefere
     public static final String PREF_TURBO_ENABLED = "turbo_enable";
     public static final String PREF_TURBO_CURRENT = "turbo_current";
     public static final String PREF_BYPASS_CHARGING = "bypass_charging_enable";
+    public static final String PREF_PER_APP_BYPASS = "per_app_bypass";
 
     private SwitchPreferenceCompat mTurboEnabled;
     private ListPreference mTurboCurrent;
     private SwitchPreferenceCompat mBypassChargingEnabled;
+    private Preference mPerAppBypass;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -63,12 +66,29 @@ public class TurboChargingFragment extends PreferenceFragment implements Prefere
 
         mBypassChargingEnabled = (SwitchPreferenceCompat) findPreference(PREF_BYPASS_CHARGING);
         mBypassChargingEnabled.setOnPreferenceChangeListener(this);
+
+        mPerAppBypass = findPreference(PREF_PER_APP_BYPASS);
+        mPerAppBypass.setEnabled(ChargeController.isBypassSupported());
+        mPerAppBypass.setOnPreferenceClickListener(preference -> {
+            startActivity(new Intent(getActivity(), PerAppBypassActivity.class));
+            return true;
+        });
     }
 
     @Override
     public void onResume() {
         super.onResume();
         syncBypassChargingToggle();
+        updatePerAppBypassSummary();
+    }
+
+    private void updatePerAppBypassSummary() {
+        if (PerAppBypassStore.isEnabled(getActivity())) {
+            mPerAppBypass.setSummary(getString(R.string.perapp_bypass_status_on,
+                    PerAppBypassStore.count(getActivity())));
+        } else {
+            mPerAppBypass.setSummary(R.string.perapp_bypass_status_off);
+        }
     }
 
     private void syncBypassChargingToggle() {

@@ -27,6 +27,8 @@ import com.xiaomi.settings.thermal.PerAppProfileService;
 import com.xiaomi.settings.thermal.PerAppProfileStore;
 import com.xiaomi.settings.thermal.ThermalProfileFragment;
 import com.xiaomi.settings.touchsampling.TouchSamplingService;
+import com.xiaomi.settings.turbocharging.PerAppBypassService;
+import com.xiaomi.settings.turbocharging.PerAppBypassStore;
 import com.xiaomi.settings.turbocharging.TurboChargingService;
 import com.xiaomi.settings.utils.FileUtils;
 
@@ -83,6 +85,10 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         }
 
         context.startService(new Intent(context, TouchSamplingService.class));
+
+        if (PerAppBypassStore.isEnabled(context)) {
+            context.startService(new Intent(context, PerAppBypassService.class));
+        }
     }
 
     private void restoreThermalProfile(Context context) {

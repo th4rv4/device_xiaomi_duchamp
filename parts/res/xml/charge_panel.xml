@@ -31,4 +31,10 @@
         android:summary="@string/bypass_charging_summary"
         android:icon="@drawable/ic_bypass_charging_tile"
         android:persistent="false" />
+
+    <Preference
+        android:key="per_app_bypass"
+        android:title="@string/perapp_bypass_title"
+        android:summary="@string/perapp_bypass_status_off"
+        android:icon="@drawable/ic_m3_apps" />
 </PreferenceScreen>

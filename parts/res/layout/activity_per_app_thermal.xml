@@ -32,6 +32,7 @@
             android:contentDescription="@string/perapp_back" />
 
         <TextView
+            android:id="@+id/perapp_header_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"

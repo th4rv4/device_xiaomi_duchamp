@@ -5,7 +5,6 @@
 
 package com.xiaomi.settings.thermal
 
-import android.app.ActivityManager
 import android.app.Service
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -17,13 +16,12 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
 import android.os.UserHandle
-import android.app.usage.UsageEvents
-import android.app.usage.UsageStatsManager
 
 import com.xiaomi.settings.thermal.ThermalProfileFragment.Companion.PREF_THERMAL_PROFILE
 import com.xiaomi.settings.thermal.ThermalProfileFragment.Companion.THERMAL_PROFILE_DEFAULT
 import com.xiaomi.settings.thermal.ThermalProfileFragment.Companion.THERMAL_PROFILE_PATH
 import com.xiaomi.settings.utils.FileUtils
+import com.xiaomi.settings.utils.ForegroundApp
 
 class PerAppProfileService : Service() {
 
@@ -115,41 +113,10 @@ class PerAppProfileService : Service() {
     private fun checkForeground(force: Boolean) {
         if (!PerAppProfileStore.isEnabled(this)) return
 
-        val foreground = detectForegroundPackage() ?: return
+        val foreground = ForegroundApp.detect(this) ?: return
         if (!force && foreground == lastForegroundPackage) return
         lastForegroundPackage = foreground
         applyForPackage(foreground)
-    }
-
-    private fun detectForegroundPackage(): String? {
-        try {
-            val usm = getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
-            if (usm != null) {
-                val now = System.currentTimeMillis()
-                val events = usm.queryEvents(now - EVENT_WINDOW_MS, now)
-                val event = UsageEvents.Event()
-                var candidate: String? = null
-                var latest = 0L
-                while (events.hasNextEvent()) {
-                    events.getNextEvent(event)
-                    if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED &&
-                        event.timeStamp > latest) {
-                        latest = event.timeStamp
-                        candidate = event.packageName
-                    }
-                }
-                if (candidate != null) return candidate
-            }
-        } catch (e: Exception) {
-        }
-
-        try {
-            val am = getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
-            val task = am?.getRunningTasks(1)?.firstOrNull()
-            return task?.baseActivity?.packageName
-        } catch (e: Exception) {
-            return null
-        }
     }
 
     private fun applyForPackage(packageName: String) {
@@ -189,7 +156,6 @@ class PerAppProfileService : Service() {
 
     companion object {
         private const val POLL_INTERVAL_MS = 1500L
-        private const val EVENT_WINDOW_MS = 15_000L
 
         fun start(context: Context) {
             try {

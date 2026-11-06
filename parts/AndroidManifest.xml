@@ -148,6 +148,16 @@
             android:name=".turbocharging.TurboChargingService"
             android:permission="TurboChargingService" />
 
+        <activity
+            android:name=".turbocharging.PerAppBypassActivity"
+            android:label="@string/perapp_bypass_title"
+            android:exported="false"
+            android:theme="@style/Theme.XiaomiParts.Main" />
+
+        <service
+            android:name=".turbocharging.PerAppBypassService"
+            android:exported="false" />
+
         <service
             android:name=".turbocharging.BypassChargingTileService"
             android:icon="@drawable/ic_bypass_charging_tile"
