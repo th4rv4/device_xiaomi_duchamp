@@ -19,6 +19,8 @@ package com.xiaomi.settings.turbocharging;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -42,11 +44,22 @@ public class TurboChargingFragment extends PreferenceFragment implements Prefere
     public static final String PREF_TURBO_CURRENT = "turbo_current";
     public static final String PREF_BYPASS_CHARGING = "bypass_charging_enable";
     public static final String PREF_PER_APP_BYPASS = "per_app_bypass";
+    public static final String PREF_CHARGER_CARD = "charger_card";
 
     private SwitchPreferenceCompat mTurboEnabled;
     private SeekBarPreference mTurboWatts;
     private SwitchPreferenceCompat mBypassChargingEnabled;
     private Preference mPerAppBypass;
+    private ChargerCardPreference mChargerCard;
+
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private final Runnable mChargerTick = new Runnable() {
+        @Override
+        public void run() {
+            mChargerCard.refresh();
+            mHandler.postDelayed(this, ChargerCardPreference.REFRESH_MS);
+        }
+    };
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -69,6 +82,8 @@ public class TurboChargingFragment extends PreferenceFragment implements Prefere
         mBypassChargingEnabled = (SwitchPreferenceCompat) findPreference(PREF_BYPASS_CHARGING);
         mBypassChargingEnabled.setOnPreferenceChangeListener(this);
 
+        mChargerCard = (ChargerCardPreference) findPreference(PREF_CHARGER_CARD);
+
         mPerAppBypass = findPreference(PREF_PER_APP_BYPASS);
         mPerAppBypass.setEnabled(ChargeController.isBypassSupported());
         mPerAppBypass.setOnPreferenceClickListener(preference -> {
@@ -82,6 +97,14 @@ public class TurboChargingFragment extends PreferenceFragment implements Prefere
         super.onResume();
         syncBypassChargingToggle();
         updatePerAppBypassSummary();
+        mHandler.removeCallbacks(mChargerTick);
+        mHandler.post(mChargerTick);
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        mHandler.removeCallbacks(mChargerTick);
     }
 
     /** Carries the old preset choice over to the wattage slider. */

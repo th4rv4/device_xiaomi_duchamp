@@ -10,6 +10,9 @@
         android:title="@string/turbo_charge_summary"
         android:selectable="false" />
 
+    <com.xiaomi.settings.turbocharging.ChargerCardPreference
+        android:key="charger_card" />
+
     <SwitchPreferenceCompat
         android:key="turbo_enable"
         android:title="@string/turbo_enable_title"

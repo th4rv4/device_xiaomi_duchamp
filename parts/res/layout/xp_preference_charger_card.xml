@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/m3_pref_tile_margin_h"
+    android:layout_marginEnd="@dimen/m3_pref_tile_margin_h"
+    android:layout_marginTop="@dimen/m3_pref_tile_margin_v"
+    android:layout_marginBottom="@dimen/m3_space_s"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@drawable/m3_card_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <FrameLayout
+            android:layout_width="@dimen/home_icon_chip"
+            android:layout_height="@dimen/home_icon_chip"
+            android:background="@drawable/bg_icon_chip_rounded">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_m3_power"
+                android:tint="@color/m3_on_secondary_container"
+                android:importantForAccessibility="no" />
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/m3_space_l"
+            android:layout_marginEnd="@dimen/m3_space_s"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/charger_card_title"
+                android:textSize="16sp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="?android:attr/textColorPrimary" />
+
+            <TextView
+                android:id="@+id/tv_charger_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="@string/charger_hint_unplugged"
+                android:textSize="13sp"
+                android:textColor="?android:attr/textColorSecondary"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_charger_speed"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:gravity="center"
+            android:paddingStart="@dimen/m3_space_m"
+            android:paddingEnd="@dimen/m3_space_m"
+            android:background="@drawable/bg_battery_pill"
+            android:textSize="13sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="?android:attr/textColorPrimary"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/m3_space_l"
+        android:orientation="horizontal"
+        android:baselineAligned="true">
+
+        <TextView
+            android:id="@+id/tv_charger_power"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/charger_not_connected"
+            android:textSize="22sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="?android:attr/textColorPrimary"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:id="@+id/tv_charger_power_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/m3_space_s"
+            android:text="@string/charger_power_label"
+            android:textSize="14sp"
+            android:textColor="?android:attr/textColorSecondary"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/charger_stats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/m3_space_l"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <include
+                android:id="@+id/stat_charger_voltage"
+                layout="@layout/view_battery_stat" />
+
+            <Space
+                android:layout_width="@dimen/m3_tile_gap"
+                android:layout_height="1dp" />
+
+            <include
+                android:id="@+id/stat_charger_current"
+                layout="@layout/view_battery_stat" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/m3_tile_gap"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <include
+                android:id="@+id/stat_charger_port"
+                layout="@layout/view_battery_stat" />
+
+            <Space
+                android:layout_width="@dimen/m3_tile_gap"
+                android:layout_height="1dp" />
+
+            <include
+                android:id="@+id/stat_charger_chip"
+                layout="@layout/view_battery_stat" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
