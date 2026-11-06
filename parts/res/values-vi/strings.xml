@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">Bật giới hạn tốc độ sạc</string>
     <string name="turbo_charge_summary">Cấu hình giới hạn tốc độ sạc và sạc bypass</string>
     <string name="turbo_charge_current_pref_title">Công suất sạc</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">Sạc bypass</string>
     <string name="bypass_charging_summary">Cấp nguồn trực tiếp từ sạc cho thiết bị để giảm nhiệt và hao pin</string>
     <string name="core_control_header">Điều khiển lõi</string>

@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">启用充电限速</string>
     <string name="turbo_charge_summary">配置充电限速和旁路充电</string>
     <string name="turbo_charge_current_pref_title">充电功率</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">旁路充电</string>
     <string name="bypass_charging_summary">直接由充电器为设备供电,以减少发热和电池损耗</string>
     <string name="core_control_header">核心控制</string>

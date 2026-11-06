@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">Aktifkan batas kecepatan pengisian</string>
     <string name="turbo_charge_summary">Konfigurasi batas kecepatan pengisian dan pengisian bypass</string>
     <string name="turbo_charge_current_pref_title">Daya pengisian</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">Pengisian bypass</string>
     <string name="bypass_charging_summary">Dayai perangkat langsung dari pengisi daya untuk mengurangi panas dan keausan baterai</string>
     <string name="core_control_header">Kontrol inti</string>

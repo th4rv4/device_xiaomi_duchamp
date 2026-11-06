@@ -17,16 +17,17 @@
 package com.xiaomi.settings.turbocharging;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragment;
 import androidx.preference.PreferenceManager;
+import androidx.preference.SeekBarPreference;
 import androidx.preference.SwitchPreferenceCompat;
 
 
@@ -43,7 +44,7 @@ public class TurboChargingFragment extends PreferenceFragment implements Prefere
     public static final String PREF_PER_APP_BYPASS = "per_app_bypass";
 
     private SwitchPreferenceCompat mTurboEnabled;
-    private ListPreference mTurboCurrent;
+    private SeekBarPreference mTurboWatts;
     private SwitchPreferenceCompat mBypassChargingEnabled;
     private Preference mPerAppBypass;
 
@@ -55,14 +56,15 @@ public class TurboChargingFragment extends PreferenceFragment implements Prefere
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+        migrateTurboCurrent();
         setPreferencesFromResource(R.xml.charge_panel, rootKey);
 
         mTurboEnabled = (SwitchPreferenceCompat) findPreference(PREF_TURBO_ENABLED);
         mTurboEnabled.setOnPreferenceChangeListener(this);
 
-        mTurboCurrent = (ListPreference) findPreference(PREF_TURBO_CURRENT);
-        mTurboCurrent.setOnPreferenceChangeListener(this);
-        mTurboCurrent.setEnabled(mTurboEnabled.isChecked());
+        mTurboWatts = (SeekBarPreference) findPreference(ChargeController.PREF_TURBO_WATTS);
+        mTurboWatts.setOnPreferenceChangeListener(this);
+        mTurboWatts.setEnabled(mTurboEnabled.isChecked());
 
         mBypassChargingEnabled = (SwitchPreferenceCompat) findPreference(PREF_BYPASS_CHARGING);
         mBypassChargingEnabled.setOnPreferenceChangeListener(this);
@@ -80,6 +82,18 @@ public class TurboChargingFragment extends PreferenceFragment implements Prefere
         super.onResume();
         syncBypassChargingToggle();
         updatePerAppBypassSummary();
+    }
+
+    /** Carries the old preset choice over to the wattage slider. */
+    private void migrateTurboCurrent() {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        if (prefs.contains(ChargeController.PREF_TURBO_WATTS)) {
+            return;
+        }
+        String current = prefs.getString(PREF_TURBO_CURRENT, ChargeController.DEFAULT_TURBO_CURRENT);
+        prefs.edit()
+                .putInt(ChargeController.PREF_TURBO_WATTS, ChargeController.currentToWatts(current))
+                .apply();
     }
 
     private void updatePerAppBypassSummary() {
@@ -104,13 +118,13 @@ public class TurboChargingFragment extends PreferenceFragment implements Prefere
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference == mTurboEnabled) {
             boolean enabled = (boolean) newValue;
-            mTurboCurrent.setEnabled(enabled);
+            mTurboWatts.setEnabled(enabled);
             return true;
-        } else if (preference == mTurboCurrent) {
-            String value = (String) newValue;
+        } else if (preference == mTurboWatts) {
+            int watts = (Integer) newValue;
             PreferenceManager.getDefaultSharedPreferences(getActivity())
                     .edit()
-                    .putString(PREF_TURBO_CURRENT, value)
+                    .putString(PREF_TURBO_CURRENT, ChargeController.wattsToCurrent(watts))
                     .apply();
             return true;
         } else if (preference == mBypassChargingEnabled) {

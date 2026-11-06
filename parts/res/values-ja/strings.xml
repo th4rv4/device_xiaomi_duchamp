@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">充電速度制限を有効化</string>
     <string name="turbo_charge_summary">充電速度制限とバイパス充電を設定</string>
     <string name="turbo_charge_current_pref_title">充電ワット数</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">バイパス充電</string>
     <string name="bypass_charging_summary">発熱とバッテリーの消耗を減らすため、充電器から直接デバイスに電力を供給</string>
     <string name="core_control_header">コア制御</string>

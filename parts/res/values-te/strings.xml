@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">ఛార్జ్ స్పీడ్ లిమిట్‌ను ప్రారంభించండి</string>
     <string name="turbo_charge_summary">ఛార్జ్ స్పీడ్ లిమిట్ మరియు బైపాస్ ఛార్జింగ్‌ను కాన్ఫిగర్ చేయండి</string>
     <string name="turbo_charge_current_pref_title">ఛార్జింగ్ వాటేజ్</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">బైపాస్ ఛార్జింగ్</string>
     <string name="bypass_charging_summary">వేడి మరియు బ్యాటరీ ధారణ తగ్గించడానికి పరికరానికి నేరుగా ఛార్జర్ నుండి శక్తిని అందించండి</string>
     <string name="core_control_header">కోర్ నియంత్రణ</string>

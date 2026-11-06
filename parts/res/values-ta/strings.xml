@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">சார்ஜ் வேக வரம்பை இயக்கு</string>
     <string name="turbo_charge_summary">சார்ஜ் வேக வரம்பு மற்றும் பைபாஸ் சார்ஜிங்கை உள்ளமைக்கவும்</string>
     <string name="turbo_charge_current_pref_title">சார்ஜிங் வாட்ஸ்</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">பைபாஸ் சார்ஜிங்</string>
     <string name="bypass_charging_summary">வெப்பம் மற்றும் பேட்டரி அரிப்பைக் குறைக்க சார்ஜரிலிருந்து நேரடியாக சாதனத்திற்கு மின்சாரம் வழங்கவும்</string>
     <string name="core_control_header">கோர் கட்டுப்பாடு</string>

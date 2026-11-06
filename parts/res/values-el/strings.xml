@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">Ενεργοποίηση ορίου ταχύτητας φόρτισης</string>
     <string name="turbo_charge_summary">Διαμόρφωση ορίου ταχύτητας φόρτισης και φόρτισης bypass</string>
     <string name="turbo_charge_current_pref_title">Ισχύς φόρτισης</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">Φόρτιση bypass</string>
     <string name="bypass_charging_summary">Τροφοδοσία της συσκευής απευθείας από τον φορτιστή για μείωση της θερμότητας και της φθοράς μπαταρίας</string>
     <string name="core_control_header">Έλεγχος πυρήνων</string>

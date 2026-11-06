@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/m3_pref_tile_margin_h"
+    android:layout_marginEnd="@dimen/m3_pref_tile_margin_h"
+    android:layout_marginTop="@dimen/m3_pref_tile_margin_v"
+    android:layout_marginBottom="@dimen/m3_pref_tile_margin_v"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/m3_space_l"
+    android:paddingEnd="@dimen/m3_space_l"
+    android:paddingTop="@dimen/m3_space_m"
+    android:paddingBottom="@dimen/m3_space_m"
+    android:background="@drawable/m3_tile_background"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/m3_pref_icon_chip"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:id="@android:id/icon_frame"
+            android:layout_width="@dimen/m3_pref_icon_chip"
+            android:layout_height="@dimen/m3_pref_icon_chip"
+            android:layout_marginEnd="@dimen/m3_space_l"
+            android:background="@drawable/m3_icon_chip_bg">
+
+            <ImageView
+                android:id="@android:id/icon"
+                android:layout_width="@dimen/m3_pref_icon_size"
+                android:layout_height="@dimen/m3_pref_icon_size"
+                android:layout_gravity="center"
+                android:scaleType="fitCenter"
+                android:tint="@color/m3_on_secondary_container" />
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingEnd="@dimen/m3_space_s">
+
+            <TextView
+                android:id="@android:id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="?android:attr/textColorPrimary"
+                android:maxLines="2"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@android:id/summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif"
+                android:textColor="?android:attr/textColorSecondary"
+                android:maxLines="10"
+                android:ellipsize="end" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/seekbar_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minEms="1"
+            android:gravity="end"
+            android:textSize="20sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="?android:attr/textColorPrimary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:text="@string/turbo_watts_unit"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="?android:attr/textColorSecondary" />
+
+    </LinearLayout>
+
+    <SeekBar
+        android:id="@+id/seekbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/m3_space_s" />
+
+</LinearLayout>

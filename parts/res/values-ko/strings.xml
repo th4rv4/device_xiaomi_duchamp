@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">충전 속도 제한 활성화</string>
     <string name="turbo_charge_summary">충전 속도 제한 및 바이패스 충전 구성</string>
     <string name="turbo_charge_current_pref_title">충전 와트</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">바이패스 충전</string>
     <string name="bypass_charging_summary">발열 및 배터리 마모를 줄이기 위해 충전기에서 직접 기기에 전원 공급</string>
     <string name="core_control_header">코어 제어</string>

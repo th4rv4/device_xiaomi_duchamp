@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">चार्ज स्पीड मर्यादा सक्षम करा</string>
     <string name="turbo_charge_summary">चार्ज स्पीड मर्यादा आणि बायपास चार्जिंग कॉन्फिगर करा</string>
     <string name="turbo_charge_current_pref_title">चार्जिंग वॅटेज</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">बायपास चार्जिंग</string>
     <string name="bypass_charging_summary">उष्णता आणि बॅटरी घसरण कमी करण्यासाठी डिव्हाइसला थेट चार्जरवरून वीज द्या</string>
     <string name="core_control_header">कोर नियंत्रण</string>

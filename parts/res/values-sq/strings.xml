@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">Aktivizo kufirin e shpejtësisë së karikimit</string>
     <string name="turbo_charge_summary">Konfiguro kufirin e shpejtësisë së karikimit dhe karikimin bypass</string>
     <string name="turbo_charge_current_pref_title">Fuqia e karikimit</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">Karikim bypass</string>
     <string name="bypass_charging_summary">Ushqe pajisjen direkt nga karikuesi për të reduktuar nxehtësinë dhe konsumin e baterisë</string>
     <string name="core_control_header">Kontrolli i bërthamave</string>

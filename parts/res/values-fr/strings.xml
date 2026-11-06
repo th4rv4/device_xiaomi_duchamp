@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">Activer la limite de vitesse de charge</string>
     <string name="turbo_charge_summary">Configurer la limite de vitesse de charge et la charge de dérivation</string>
     <string name="turbo_charge_current_pref_title">Puissance de charge</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">Charge de dérivation</string>
     <string name="bypass_charging_summary">Alimenter directement l\'appareil depuis le chargeur pour réduire la chaleur et l\'usure de la batterie</string>
     <string name="core_control_header">Contrôle des cœurs</string>

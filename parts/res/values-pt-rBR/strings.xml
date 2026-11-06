@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">Ativar limite de velocidade de carga</string>
     <string name="turbo_charge_summary">Configurar limite de velocidade de carga e carregamento bypass</string>
     <string name="turbo_charge_current_pref_title">Potência de carregamento</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">Carregamento bypass</string>
     <string name="bypass_charging_summary">Alimentar o dispositivo diretamente do carregador para reduzir calor e desgaste da bateria</string>
     <string name="core_control_header">Controle de núcleos</string>

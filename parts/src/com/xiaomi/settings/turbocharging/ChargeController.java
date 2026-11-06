@@ -46,10 +46,16 @@ public final class ChargeController {
 
     public static final String PREF_TURBO_ENABLED = "turbo_enable";
     public static final String PREF_TURBO_CURRENT = "turbo_current";
+    public static final String PREF_TURBO_WATTS = "turbo_watts";
 
     public static final String DEFAULT_CURRENT = "21000000";
     public static final String DEFAULT_TURBO_CURRENT = "22000000";
     public static final String BYPASS_CURRENT = "0";
+
+    public static final int MIN_TURBO_WATTS = 1;
+    public static final int MAX_TURBO_WATTS = 67;
+    /** Nominal cell voltage used to turn a power limit into a charge current. */
+    private static final long NOMINAL_VOLTAGE_MV = 3850;
 
     private ChargeController() {}
 
@@ -95,6 +101,36 @@ public final class ChargeController {
             value = DEFAULT_CURRENT;
         }
         writeChargeCurrent(value);
+    }
+
+    /**
+     * Converts a charging power limit to a constant_charge_current value in uA.
+     * The maximum removes the limit, like the previous 67W preset did.
+     */
+    public static String wattsToCurrent(int watts) {
+        if (watts >= MAX_TURBO_WATTS) {
+            return DEFAULT_TURBO_CURRENT;
+        }
+        int clamped = Math.max(MIN_TURBO_WATTS, watts);
+        return String.valueOf(Math.round(clamped * 1_000_000_000d / NOMINAL_VOLTAGE_MV));
+    }
+
+    /** Converts a stored constant_charge_current value back to the closest power limit. */
+    public static int currentToWatts(String current) {
+        long microamps;
+        try {
+            microamps = Long.parseLong(current);
+        } catch (NumberFormatException e) {
+            return MAX_TURBO_WATTS;
+        }
+        if (microamps >= Long.parseLong(DEFAULT_TURBO_CURRENT)) {
+            return MAX_TURBO_WATTS;
+        }
+        // Keep the labels of the old 18W and 30W presets.
+        if (microamps == 4_800_000L) return 18;
+        if (microamps == 7_000_000L) return 30;
+        int watts = (int) Math.round(microamps * NOMINAL_VOLTAGE_MV / 1_000_000_000d);
+        return Math.max(MIN_TURBO_WATTS, Math.min(MAX_TURBO_WATTS - 1, watts));
     }
 
     private static void writeChargeCurrent(String value) {

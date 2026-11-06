@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">چارج اسپیڈ لِمت کو فعال کریں</string>
     <string name="turbo_charge_summary">چارج اسپیڈ لِمت اور بائی پاس چارجنگ کنفیگر کریں</string>
     <string name="turbo_charge_current_pref_title">چارجنگ واٹیج</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">بائی پاس چارجنگ</string>
     <string name="bypass_charging_summary">گرمی اور بیٹری کے استعمال کو کم کرنے کے لیے ڈیوائس کو براہ راست چارجر سے طاقت دیں</string>
     <string name="core_control_header">کور کنٹرول</string>

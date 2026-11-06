@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">চার্জ স্পিড লিমিট সক্ষম করুন</string>
     <string name="turbo_charge_summary">চার্জ স্পিড লিমিট এবং বাইপাস চার্জিং কনফিগার করুন</string>
     <string name="turbo_charge_current_pref_title">চার্জিং ওয়াটেজ</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">বাইপাস চার্জিং</string>
     <string name="bypass_charging_summary">তাপ এবং ব্যাটারি ক্ষয় কমাতে চার্জার থেকে সরাসরি ডিভাইসে বিদ্যুৎ দিন</string>
     <string name="core_control_header">কোর নিয়ন্ত্রণ</string>

@@ -16,14 +16,17 @@
         android:icon="@drawable/ic_m3_bolt"
         android:defaultValue="true" />
 
-    <ListPreference
-        android:key="turbo_current"
+    <SeekBarPreference
+        android:key="turbo_watts"
+        settings:layout="@layout/xp_preference_seekbar"
         android:title="@string/turbo_charge_current_pref_title"
+        android:summary="@string/turbo_watts_summary"
         android:icon="@drawable/ic_m3_speed"
-        android:entries="@array/turbo_modes_entries"
-        android:entryValues="@array/turbo_modes_values"
-        android:defaultValue="@integer/turbo_modes_default"
-        android:summary="%s" />
+        android:max="67"
+        settings:min="1"
+        android:defaultValue="67"
+        settings:showSeekBarValue="true"
+        settings:updatesContinuously="false" />
 
     <SwitchPreferenceCompat
         android:key="bypass_charging_enable"

@@ -20,9 +20,6 @@
     <string name="turbo_enable_title">Abilita limite velocità di carica</string>
     <string name="turbo_charge_summary">Configura limite velocità di carica e ricarica bypass</string>
     <string name="turbo_charge_current_pref_title">Potenza di ricarica</string>
-    <string name="turbo_mode_one">18W</string>
-    <string name="turbo_mode_two">30W</string>
-    <string name="turbo_mode_three">67W</string>
     <string name="bypass_charging_title">Ricarica bypass</string>
     <string name="bypass_charging_summary">Alimenta il dispositivo direttamente dal caricabatterie per ridurre calore e usura della batteria</string>
     <string name="core_control_header">Controllo core</string>
