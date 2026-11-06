@@ -127,12 +127,6 @@ PRODUCT_PACKAGES += \
     android.software.opengles.deqp.level-2023-03-01.prebuilt.xml \
     android.software.vulkan.deqp.level-2023-03-01.prebuilt.xml
 
-# Dolby
-ifeq ($(TARGET_INCLUDES_DOLBY),true)
-$(call inherit-product-if-exists, hardware/dolby/dolby.mk)
-$(call soong_config_set,codec2,target_ships_dolby,true)
-endif
-
 # DRM
 PRODUCT_PACKAGES += \
     com.android.hardware.drm.clearkey \
@@ -388,11 +382,6 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
-
-
-# Thermal files
-PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/thermals/,$(TARGET_COPY_OUT_ODM)/etc)
 
 # Verified boot
 PRODUCT_COPY_FILES += \
