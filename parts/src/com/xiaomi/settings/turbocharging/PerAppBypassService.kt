@@ -29,15 +29,17 @@ import com.xiaomi.settings.utils.ForegroundApp
  *
  * Only bypass that this service enabled is ever disabled by it: if the user turned bypass
  * on themselves it is left alone, and if they turn it off while a selected app is open,
- * the service backs off until a different app comes to the foreground.
+ * it stays off for that app until the charger is disconnected.
  */
 class PerAppBypassService : Service() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var screenOn = true
     private var pluggedIn = false
-    private var suppressedPackage: String? = null
-    private var lastForegroundPackage: String? = null
+    /** Selected apps the user turned bypass off for during the current charging session. */
+    private val suppressedPackages = mutableSetOf<String>()
+    /** The selected app bypass was last turned on for. */
+    private var activatedFor: String? = null
 
     private val tick = object : Runnable {
         override fun run() {
@@ -124,37 +126,41 @@ class PerAppBypassService : Service() {
 
         if (!pluggedIn) {
             releaseBypass()
-            lastForegroundPackage = null
-            suppressedPackage = null
+            suppressedPackages.clear()
+            activatedFor = null
             return
         }
 
         val foreground = ForegroundApp.detect(this) ?: return
-        if (foreground != lastForegroundPackage) {
-            lastForegroundPackage = foreground
-            if (foreground != suppressedPackage) suppressedPackage = null
-        }
 
         val selected = foreground in PerAppBypassStore.getApps(this)
         val bypassOn = ChargeController.isBypassEnabled()
         val autoActive = PerAppBypassStore.isAutoActive(this)
 
         if (autoActive && !bypassOn) {
-            // Turned off from the Charging page or the tile: respect it for this app.
+            // Turned off from the Charging page or the tile: keep it off for this app until
+            // the charger is disconnected.
             PerAppBypassStore.setAutoActive(this, false)
-            if (selected) suppressedPackage = foreground
+            activatedFor?.let { suppressedPackages.add(it) }
+            if (selected) suppressedPackages.add(foreground)
+            activatedFor = null
+            Log.i(TAG, "Bypass charging turned off manually, holding off for $suppressedPackages")
             return
         }
 
-        val wanted = selected && foreground != suppressedPackage
+        val wanted = selected && foreground !in suppressedPackages
         if (wanted && !bypassOn) {
             Log.i(TAG, "Enabling bypass charging for $foreground")
             ChargeController.setBypass(this, true)
             PerAppBypassStore.setAutoActive(this, true)
+            activatedFor = foreground
+        } else if (wanted && autoActive) {
+            activatedFor = foreground
         } else if (!wanted && autoActive) {
             Log.i(TAG, "Disabling bypass charging, $foreground is not selected")
             ChargeController.setBypass(this, false)
             PerAppBypassStore.setAutoActive(this, false)
+            activatedFor = null
         }
     }
 

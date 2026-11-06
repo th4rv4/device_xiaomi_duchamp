@@ -33,7 +33,7 @@
     <string name="perapp_bypass_status_off">Off</string>
     <string name="perapp_bypass_enable_title">Enable per-app bypass charging</string>
     <string name="perapp_bypass_enable_summary">Automatically turn on bypass charging when a selected app is open while the charger is connected, and turn it off when you leave the app.</string>
-    <string name="perapp_bypass_footer">Bypass charging is only switched on while a charger is connected. If you turned bypass charging on yourself, it stays on when you leave a selected app.</string>
+    <string name="perapp_bypass_footer">Bypass charging is only switched on while a charger is connected. If you turned bypass charging on yourself, it stays on when you leave a selected app. If you turn it off while a selected app is open, it stays off for that app until you unplug.</string>
 
     <string name="core_control_header">Core Control</string>
     <string name="charging_header">Charging ToolBox</string>
