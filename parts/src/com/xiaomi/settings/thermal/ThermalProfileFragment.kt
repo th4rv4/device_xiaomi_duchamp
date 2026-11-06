@@ -15,6 +15,8 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -26,7 +28,6 @@ import androidx.preference.PreferenceManager
 import com.xiaomi.settings.R
 import com.xiaomi.settings.utils.FileUtils
 import com.xiaomi.settings.thermal.PerAppProfileStore
-import com.xiaomi.settings.thermal.PerAppProfileService
 
 class ThermalProfileFragment : Fragment(),
     SharedPreferences.OnSharedPreferenceChangeListener {
@@ -38,6 +39,17 @@ class ThermalProfileFragment : Fragment(),
     private lateinit var mTvModeLabel: TextView
     private lateinit var mIconChip: View
     private lateinit var mIvCardIcon: ImageView
+    private lateinit var mTempStrip: View
+    private lateinit var mTvDeviceTempLabel: TextView
+    private lateinit var mTvDeviceTemp: TextView
+
+    private val mTempHandler = Handler(Looper.getMainLooper())
+    private val mTempTick = object : Runnable {
+        override fun run() {
+            refreshDeviceTemp()
+            mTempHandler.postDelayed(this, TEMP_REFRESH_MS)
+        }
+    }
 
     private class ModeCard(
         val card: View,
@@ -51,7 +63,6 @@ class ThermalProfileFragment : Fragment(),
     private lateinit var mSwitchAutoMode: Switch
 
     private lateinit var mCardPerApp: View
-    private lateinit var mSwitchPerApp: Switch
     private lateinit var mTvPerAppCount: TextView
 
     override fun onCreateView(
@@ -72,6 +83,9 @@ class ThermalProfileFragment : Fragment(),
         mTvModeLabel   = view.findViewById(R.id.tv_current_mode_label)
         mIconChip      = view.findViewById(R.id.icon_chip)
         mIvCardIcon    = view.findViewById(R.id.iv_current_mode_icon)
+        mTempStrip     = view.findViewById(R.id.temp_strip)
+        mTvDeviceTempLabel = view.findViewById(R.id.tv_device_temp_label)
+        mTvDeviceTemp  = view.findViewById(R.id.tv_device_temp)
 
         mCards = mapOf(
             THERMAL_PROFILE_DEFAULT to ModeCard(
@@ -110,23 +124,7 @@ class ThermalProfileFragment : Fragment(),
         }
 
         mCardPerApp = view.findViewById(R.id.card_per_app)
-        mSwitchPerApp = view.findViewById(R.id.switch_per_app)
         mTvPerAppCount = view.findViewById(R.id.tv_per_app_count)
-        mSwitchPerApp.isChecked = PerAppProfileStore.isEnabled(activity)
-        mSwitchPerApp.setOnCheckedChangeListener { _, checked ->
-            PerAppProfileStore.setEnabled(activity, checked)
-            if (checked) {
-                PerAppProfileService.start(activity)
-            } else {
-                val base = PerAppProfileStore.baseProfile(activity, THERMAL_PROFILE_DEFAULT)
-                FileUtils.writeLine(THERMAL_PROFILE_PATH, base)
-                mSharedPrefs.edit()
-                    .putString(PREF_THERMAL_PROFILE, base.toString())
-                    .apply()
-                PerAppProfileService.stop(activity)
-            }
-            updatePerAppUi()
-        }
         mCardPerApp.setOnClickListener {
             activity.startActivity(Intent(activity, PerAppThermalActivity::class.java))
         }
@@ -143,11 +141,24 @@ class ThermalProfileFragment : Fragment(),
         syncFromSysfs()
         updatePerAppUi()
         mSharedPrefs.registerOnSharedPreferenceChangeListener(this)
+        mTempHandler.removeCallbacks(mTempTick)
+        mTempHandler.post(mTempTick)
     }
 
     override fun onPause() {
         super.onPause()
         mSharedPrefs.unregisterOnSharedPreferenceChangeListener(this)
+        mTempHandler.removeCallbacks(mTempTick)
+    }
+
+    /** Xiaomi's combined skin temperature estimate, in millidegrees Celsius. */
+    private fun refreshDeviceTemp() {
+        val milli = FileUtils.readOneLine(DEVICE_TEMP_PATH)?.trim()?.toIntOrNull()
+        mTvDeviceTemp.text = if (milli != null && milli > 0) {
+            getString(R.string.battery_value_temperature, milli / 1000f)
+        } else {
+            getString(R.string.battery_value_unknown)
+        }
     }
 
     override fun onSharedPreferenceChanged(prefs: SharedPreferences, key: String?) {
@@ -206,30 +217,39 @@ class ThermalProfileFragment : Fragment(),
             setColor((onColor and 0x00FFFFFF) or ICON_CHIP_SCRIM_ALPHA)
         }
 
+        mTempStrip.background = GradientDrawable().apply {
+            cornerRadius = resources.getDimensionPixelSize(R.dimen.m3_corner_tile).toFloat()
+            setColor((onColor and 0x00FFFFFF) or TEMP_STRIP_SCRIM_ALPHA)
+        }
+        mTvDeviceTempLabel.setTextColor(onColor)
+        mTvDeviceTempLabel.alpha = 0.8f
+        mTvDeviceTemp.setTextColor(onColor)
+
         val surfaceContainer = ContextCompat.getColor(activity, R.color.m3_surface_container_high)
         val outlineVariant = ContextCompat.getColor(activity, R.color.m3_outline_variant)
         val onSurface = ContextCompat.getColor(activity, R.color.m3_on_surface)
         val onSurfaceVariant = ContextCompat.getColor(activity, R.color.m3_on_surface_variant)
 
+        val surface = ContextCompat.getColor(activity, R.color.m3_surface_container)
+        val onSecondaryContainer = ContextCompat.getColor(activity, R.color.m3_on_secondary_container)
         val cardRadius = resources.getDimensionPixelSize(R.dimen.m3_corner_card)
         val selectedStroke = (density * 2).toInt()
         val idleStroke = 0
 
         mCards.forEach { (profile, modeCard) ->
             val selected = profile == activeProfile
+            modeCard.icon.imageTintList = ColorStateList.valueOf(onSecondaryContainer)
+            modeCard.label.setTextColor(onSurface)
             if (selected) {
                 modeCard.card.background = tonalBackground(
-                    container, cardRadius, onColor, selectedStroke)
-                modeCard.icon.imageTintList = ColorStateList.valueOf(onColor)
-                modeCard.label.setTextColor(onColor)
-                modeCard.check.imageTintList = ColorStateList.valueOf(onColor)
-                modeCard.check.visibility = View.VISIBLE
+                    surfaceContainer, cardRadius, onSurface, selectedStroke)
+                modeCard.check.setImageResource(R.drawable.ic_m3_radio_checked)
+                modeCard.check.imageTintList = ColorStateList.valueOf(onSurface)
             } else {
                 modeCard.card.background = tonalBackground(
-                    surfaceContainer, cardRadius, outlineVariant, idleStroke)
-                modeCard.icon.imageTintList = ColorStateList.valueOf(onSurfaceVariant)
-                modeCard.label.setTextColor(onSurface)
-                modeCard.check.visibility = View.GONE
+                    surface, cardRadius, outlineVariant, idleStroke)
+                modeCard.check.setImageResource(R.drawable.ic_m3_radio_unchecked)
+                modeCard.check.imageTintList = ColorStateList.valueOf(onSurfaceVariant)
             }
         }
     }
@@ -251,6 +271,10 @@ class ThermalProfileFragment : Fragment(),
 
     companion object {
         const val ICON_CHIP_SCRIM_ALPHA = 0x2E000000
+        private const val TEMP_STRIP_SCRIM_ALPHA = 0x1F000000
+        private const val TEMP_REFRESH_MS = 2000L
+        private const val DEVICE_TEMP_PATH =
+            "/sys/class/thermal/thermal_message/board_sensor_temp"
         private const val CARD_RIPPLE_ALPHA = 0x33000000
 
         const val THERMAL_PROFILE_PATH         = "/sys/class/thermal/thermal_message/sconfig"

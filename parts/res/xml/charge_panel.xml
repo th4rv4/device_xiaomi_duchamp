@@ -13,6 +13,10 @@
     <com.xiaomi.settings.turbocharging.ChargerCardPreference
         android:key="charger_card" />
 
+    <PreferenceCategory
+        android:key="category_speed"
+        android:title="@string/section_speed">
+
     <SwitchPreferenceCompat
         android:key="turbo_enable"
         android:title="@string/turbo_enable_title"
@@ -31,6 +35,12 @@
         settings:showSeekBarValue="true"
         settings:updatesContinuously="false" />
 
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_bypass"
+        android:title="@string/section_bypass">
+
     <SwitchPreferenceCompat
         android:key="bypass_charging_enable"
         android:title="@string/bypass_charging_title"
@@ -38,9 +48,18 @@
         android:icon="@drawable/ic_bypass_charging_tile"
         android:persistent="false" />
 
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_per_app"
+        android:title="@string/section_per_app">
+
     <Preference
         android:key="per_app_bypass"
         android:title="@string/perapp_bypass_title"
         android:summary="@string/perapp_bypass_status_off"
-        android:icon="@drawable/ic_m3_apps" />
+        android:icon="@drawable/ic_m3_apps"
+        android:widgetLayout="@layout/xp_widget_chevron" />
+
+    </PreferenceCategory>
 </PreferenceScreen>

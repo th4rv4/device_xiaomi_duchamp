@@ -154,6 +154,12 @@
             android:exported="false"
             android:theme="@style/Theme.XiaomiParts.Main" />
 
+        <activity
+            android:name=".touchsampling.PerAppTouchActivity"
+            android:label="@string/touch_perapp_title"
+            android:exported="false"
+            android:theme="@style/Theme.XiaomiParts.Main" />
+
         <service
             android:name=".turbocharging.PerAppBypassService"
             android:exported="false" />

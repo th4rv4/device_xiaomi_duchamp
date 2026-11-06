@@ -112,17 +112,17 @@ class PerAppThermalFragment : Fragment() {
     private fun buildProfileOptions() {
         profileValues = listOf(
             null,
-            THERMAL_PROFILE_DEFAULT,
             THERMAL_PROFILE_MPERFORMANCE,
-            THERMAL_PROFILE_MBATTERY,
-            THERMAL_PROFILE_MGAME
+            THERMAL_PROFILE_MGAME,
+            THERMAL_PROFILE_DEFAULT,
+            THERMAL_PROFILE_MBATTERY
         )
         profileLabels = listOf(
             getString(R.string.perapp_profile_system),
-            getString(R.string.thermalprofile_default),
             getString(R.string.thermalprofile_performance),
-            getString(R.string.thermalprofile_battery),
-            getString(R.string.thermalprofile_game)
+            getString(R.string.thermalprofile_game),
+            getString(R.string.thermalprofile_default),
+            getString(R.string.thermalprofile_battery)
         )
     }
 
@@ -235,10 +235,17 @@ class PerAppThermalFragment : Fragment() {
                 val index = profileValues.indexOf(assigned)
                 holder.chip.text = if (index >= 0) profileLabels[index]
                     else getString(R.string.thermalprofile_unknown)
-                holder.chip.setBackgroundResource(R.drawable.bg_chip_green)
-                holder.chip.setTextColor(
-                    androidx.core.content.ContextCompat.getColor(
-                        activity, R.color.nav_on_green))
+                val fill = androidx.core.content.ContextCompat.getColor(activity,
+                    ThermalProfileFragment.profileContainers[assigned]
+                        ?: R.color.thermal_mode_default_container)
+                val onFill = androidx.core.content.ContextCompat.getColor(activity,
+                    ThermalProfileFragment.profileOnColors[assigned]
+                        ?: R.color.thermal_mode_default_on)
+                holder.chip.background = android.graphics.drawable.GradientDrawable().apply {
+                    cornerRadius = 999f * resources.displayMetrics.density
+                    setColor(fill)
+                }
+                holder.chip.setTextColor(onFill)
             } else {
                 holder.chip.text = getString(R.string.perapp_default_chip)
                 holder.chip.setBackgroundResource(R.drawable.bg_chip_idle)

@@ -7,9 +7,8 @@
     android:paddingEnd="@dimen/m3_page_title_padding_h"
     android:paddingTop="@dimen/m3_pref_category_padding_top"
     android:paddingBottom="@dimen/m3_pref_category_padding_bottom"
-    android:textSize="14sp"
-    android:fontFamily="sans-serif-medium"
-    android:letterSpacing="0.02"
-    android:textColor="@color/m3_primary"
+    android:textAppearance="@style/TextAppearance.XiaomiParts.Label"
+    android:textColor="?android:attr/textColorSecondary"
+    android:textAllCaps="true"
     android:maxLines="2"
     android:ellipsize="end" />

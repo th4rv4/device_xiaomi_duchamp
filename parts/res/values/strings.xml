@@ -8,7 +8,7 @@
 
     <string name="app_title">Xiaomi Settings</string>
 
-    <string name="thermalprofile_title">Thermal profile</string>
+    <string name="thermalprofile_title">Thermal Profile</string>
     <string name="thermalprofile_default">Balanced</string>
     <string name="thermalprofile_performance">Performance</string>
     <string name="thermalprofile_battery">Battery Saver</string>
@@ -17,37 +17,46 @@
     <string name="thermalprofile_auto_mode_title">Enable Auto Mode</string>
     <string name="thermalprofile_auto_mode_summary">Automatically switch to Battery Saver mode when screen turns off and restore previous mode when screen turns on.</string>
     <string name="thermalprofile_auto_mode_note">Note: Higher Boost frequencies (GPU over 740MHz and CPU boost frequencies) are available only in Game and Performance mode.</string>
-    <string name="thermalprofile_current_mode">Current mode</string>
+    <string name="thermalprofile_current_mode">Current Mode</string>
+    <string name="thermalprofile_performance_summary">Highest limits for maximum speed</string>
+    <string name="thermalprofile_game_summary">Sustained performance for longer sessions</string>
+    <string name="thermalprofile_default_summary">Stock behaviour for everyday use</string>
+    <string name="thermalprofile_battery_summary">Lower clocks, coolest and longest battery</string>
+    <string name="thermalprofile_device_temp">Device Temperature</string>
+    <string name="section_speed">Speed</string>
+    <string name="section_bypass">Bypass</string>
+    <string name="section_per_app">Per App</string>
+    <string name="core_cluster_little">Little</string>
+    <string name="core_cluster_big">Big</string>
+    <string name="core_cluster_prime">Prime</string>
+    <string name="core_tile_name">Core %1$d</string>
+    <string name="core_freq_value">%1$.2f</string>
+    <string name="core_freq_unit">GHz</string>
+    <string name="core_offline">Offline</string>
+    <string name="core_online_count">%1$d of %2$d cores online</string>
+    <string name="touch_perapp_title">Per-App Touch Sampling</string>
+    <string name="touch_sampling_battery_note">High touch polling may increase battery consumption.</string>
 
     <string name="turbo_charge_title">Charging Toolkit</string>
     <string name="turbo_enable_title">Enable Charge Speed Limit</string>
     <string name="turbo_charge_summary">Configure Charge Speed Limit and Bypass Charging</string>
-    <string name="turbo_charge_current_pref_title">Charging wattage</string>
+    <string name="turbo_charge_current_pref_title">Charging Wattage</string>
     <string name="turbo_watts_summary">Maximum charging power. Set it to 67 W to charge at full speed.</string>
     <string name="turbo_watts_unit">W</string>
 
     <string name="bypass_charging_title">Bypass Charging</string>
     <string name="bypass_charging_summary">Power the device directly from the charger to reduce heat and battery wear</string>
-    <string name="perapp_bypass_title">Per-app bypass charging</string>
+    <string name="perapp_bypass_title">Per-App Bypass Charging</string>
     <string name="perapp_bypass_status_on">%1$d apps selected</string>
     <string name="perapp_bypass_status_off">Off</string>
-    <string name="perapp_bypass_enable_title">Enable per-app bypass charging</string>
+    <string name="perapp_bypass_enable_title">Enable Per-App Bypass Charging</string>
     <string name="perapp_bypass_enable_summary">Automatically turn on bypass charging when a selected app is open while the charger is connected, and turn it off when you leave the app.</string>
     <string name="perapp_bypass_footer">Bypass charging is only switched on while a charger is connected. If you turned bypass charging on yourself, it stays on when you leave a selected app. If you turn it off while a selected app is open, it stays off for that app until you unplug.</string>
 
     <string name="core_control_header">Core Control</string>
     <string name="charging_header">Charging ToolBox</string>
-    <string name="core_control_title">Core Control</string>
     <string name="core_control_description">Advanced CPU control. Turning off cores may save battery or thermal load, but may affect performance and stability.\n\nAt least two little cores must remain online at all times.</string>
     <string name="core_control_min_little_warning">At least 2 little cores must remain online</string>
-    <string name="core_0">Core 0 (Little)</string>
-    <string name="core_1">Core 1 (Little)</string>
-    <string name="core_2">Core 2 (Little)</string>
-    <string name="core_3">Core 3 (Little)</string>
-    <string name="core_4">Core 4 (Big)</string>
-    <string name="core_5">Core 5 (Big)</string>
-    <string name="core_6">Core 6 (Big)</string>
-    <string name="core_7">Core 7 (Prime)</string>
 
     <string name="app_summary">Performance, Thermal and Charging Controls </string>
     <string name="home_subtitle">Performance &amp; tuning controls</string>
@@ -55,8 +64,8 @@
     <string name="nav_thermals">Thermals</string>
     <string name="nav_charging">Charging</string>
     <string name="nav_cpu">CPU</string>
-    <string name="nav_htsr">HTSR</string>
-    <string name="home_card_thermal_title">Thermal profile</string>
+    <string name="nav_htsr">Touch Sampling</string>
+    <string name="home_card_thermal_title">Thermal Profile</string>
     <string name="home_card_charging_title">Charging</string>
     <string name="charger_card_title">Charger</string>
     <string name="charger_not_connected">Not connected</string>
@@ -115,8 +124,8 @@
     <string name="battery_health_over_voltage">Over voltage</string>
     <string name="battery_health_cold">Cold</string>
     <string name="battery_health_failure">Failure</string>
-    <string name="home_card_cores_title">Core control</string>
-    <string name="home_card_perapp_title">Per-app thermal</string>
+    <string name="home_card_cores_title">Core Control</string>
+    <string name="home_card_perapp_title">Per-App Thermal</string>
     <string name="home_charging_on">Turbo on</string>
     <string name="home_charging_off">Turbo off</string>
     <string name="home_bypass_on">Bypass on</string>
@@ -125,10 +134,10 @@
     <string name="home_cores_status">%1$d of %2$d cores online</string>
     <string name="home_tap_hint">Tap to open</string>
 
-    <string name="perapp_title">Per-app thermal profiles</string>
+    <string name="perapp_title">Per-App Thermal Profiles</string>
     <string name="perapp_status_on_summary">%1$d apps configured</string>
     <string name="perapp_status_off">Off</string>
-    <string name="perapp_enable_title">Enable per-app profiles</string>
+    <string name="perapp_enable_title">Enable Per-App Profiles</string>
     <string name="perapp_enable_summary">Automatically apply the assigned thermal profile when an app comes to the foreground and restore the global profile when it leaves.</string>
     <string name="perapp_search_hint">Search apps</string>
     <string name="perapp_default_chip">Default</string>
@@ -137,18 +146,18 @@
     <string name="perapp_loading">Loading apps\u2026</string>
     <string name="perapp_back">Back</string>
 
-    <string name="touch_sampling_title">Touch sampling</string>
-    <string name="htsr_enable_title">Enhanced touch responsiveness</string>
+    <string name="touch_sampling_title">Touch Sampling</string>
+    <string name="htsr_enable_title">Enhanced Touch Responsiveness</string>
     <string name="htsr_enable_summary">Increases touch polling rate to decrease touch input latency for a smoother experience</string>
-    <string name="touch_sampling_auto_title">Auto-enable for selected apps</string>
+    <string name="touch_sampling_auto_title">Auto-Enable for Selected Apps</string>
     <string name="touch_sampling_auto_summary">If turned on, selected apps will auto-enable high touch polling even if the main switch is off</string>
     <string name="touch_sampling_footer">Pick the apps below to bump the touch sampling rate automatically while they are in the foreground. High touch polling may increase battery consumption.</string>
-    <string name="touch_sampling_mode_title">High touch polling mode</string>
+    <string name="touch_sampling_mode_title">High Touch Polling Mode</string>
     <string name="touch_sampling_mode_notification">High touch polling rate is now active. This reduces touch input latency but may increase battery consumption</string>
     <string name="touch_sampling_tile_label">Touch Boost</string>
     <string name="tile_on">On</string>
     <string name="tile_off">Off</string>
-    <string name="home_card_touch_title">Touch sampling</string>
+    <string name="home_card_touch_title">Touch Sampling</string>
     <string name="home_touch_on">On</string>
     <string name="home_touch_auto">Auto \u00b7 %1$d apps</string>
     <string name="home_touch_off">Off</string>

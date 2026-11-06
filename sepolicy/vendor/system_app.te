@@ -68,3 +68,7 @@ allow system_app proc_mtk_bypass:file rw_file_perms;
 # HTSR
 allow system_app vendor_sysfs_touch:dir r_dir_perms;
 allow system_app vendor_sysfs_touch:file rw_file_perms;
+
+# Core Control frequencies
+allow system_app sysfs_devices_system_cpu:dir search;
+allow system_app sysfs_devices_system_cpu:file r_file_perms;
