@@ -70,7 +70,12 @@ class ChargerCardPreference @JvmOverloads constructor(
             return
         }
 
-        val pumpActive = readInt(CP_PRESENT) == 1
+        // cp_master/present stays 0 on this kernel even while the pump is charging, so treat
+        // the pump as active whenever it reports a real input voltage and current.
+        val cpMillivolts = readInt(CP_VBUS)
+        val cpMilliamps = readInt(CP_IBUS)
+        val pumpActive = readInt(CP_PRESENT) == 1 ||
+            (cpMillivolts >= CP_MIN_MV && cpMilliamps >= CP_MIN_MA)
         val type = FileUtils.readOneLine(USB_REAL_TYPE)?.trim().orEmpty().uppercase()
         hint?.setText(
             when {
@@ -86,9 +91,9 @@ class ChargerCardPreference @JvmOverloads constructor(
         )
 
         // While the charging chip is running it carries the charger input, so its readings
-        // are the real ones. The usb node only covers the main charger path.
-        val millivolts = if (pumpActive) readInt(CP_VBUS) else readInt(USB_VOLTAGE)
-        val milliamps = if (pumpActive) readInt(CP_IBUS) else readInt(USB_INPUT_CURRENT)
+        // are the real ones. The usb nodes read 0 during PD charging.
+        val millivolts = if (pumpActive) cpMillivolts else readInt(USB_VOLTAGE)
+        val milliamps = if (pumpActive) cpMilliamps else readInt(USB_INPUT_CURRENT)
         val volts = if (millivolts > 0) millivolts / 1000f else -1f
         val amps = if (milliamps >= 0) milliamps / 1000f else -1f
 
@@ -159,6 +164,9 @@ class ChargerCardPreference @JvmOverloads constructor(
         private const val CP_VBUS = "$CP/cp_vbus"
         private const val CP_IBUS = "$CP/cp_ibus"
         private const val CP_TDIE = "$CP/cp_tdie"
+
+        private const val CP_MIN_MV = 3000
+        private const val CP_MIN_MA = 100
 
         private val FAST_TYPES = listOf("PD", "HVDCP", "QC")
     }
