@@ -155,6 +155,7 @@
     <string name="touch_sampling_mode_title">High Touch Polling Mode</string>
     <string name="touch_sampling_mode_notification">High touch polling rate is now active. This reduces touch input latency but may increase battery consumption</string>
     <string name="touch_sampling_tile_label">Touch Boost</string>
+    <string name="touch_sampling_tile_per_app">Per App</string>
     <string name="tile_on">On</string>
     <string name="tile_off">Off</string>
     <string name="home_card_touch_title">Touch Sampling</string>

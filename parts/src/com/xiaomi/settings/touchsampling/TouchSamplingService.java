@@ -16,7 +16,6 @@
 
 package com.xiaomi.settings.touchsampling;
 
-import android.app.ActivityManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -37,9 +36,9 @@ import androidx.preference.PreferenceManager;
 
 import com.xiaomi.settings.R;
 import com.xiaomi.settings.utils.FileUtils;
+import com.xiaomi.settings.utils.ForegroundApp;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public class TouchSamplingService extends Service {
@@ -240,14 +239,7 @@ public class TouchSamplingService extends Service {
     }
 
     private static String getForegroundApp(Context context) {
-        ActivityManager am =
-                (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
-        if (am != null) {
-            List<ActivityManager.RunningTaskInfo> tasks = am.getRunningTasks(1);
-            if (tasks != null && !tasks.isEmpty() && tasks.get(0).topActivity != null) {
-                return tasks.get(0).topActivity.getPackageName();
-            }
-        }
-        return null;
+        // Shared with per-app thermal and bypass: ignores floating windows over the app.
+        return ForegroundApp.INSTANCE.detect(context);
     }
 }

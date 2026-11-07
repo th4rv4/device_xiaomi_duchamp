@@ -55,11 +55,14 @@ public class TouchSamplingTileService extends TileService {
         SharedPreferences prefs = getSharedPreferences(
                 TouchSamplingFragment.SHARED_HTSR, Context.MODE_PRIVATE);
         boolean enabled = prefs.getBoolean(TouchSamplingFragment.PREF_HTSR_STATE, false);
+        // Also show it as on while a per-app entry has turned it on, not just the master switch.
+        boolean perApp = !enabled && TouchSamplingService.isTouchSamplingActive(this);
         Tile tile = getQsTile();
         if (tile != null) {
             tile.setLabel(getString(R.string.touch_sampling_tile_label));
-            tile.setSubtitle(getString(enabled ? R.string.tile_on : R.string.tile_off));
-            tile.setState(enabled ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
+            tile.setSubtitle(getString(enabled ? R.string.tile_on
+                    : perApp ? R.string.touch_sampling_tile_per_app : R.string.tile_off));
+            tile.setState(enabled || perApp ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
             tile.setIcon(Icon.createWithResource(this, R.drawable.ic_touch_sampling_tile));
             tile.updateTile();
         }
