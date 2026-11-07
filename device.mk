@@ -430,6 +430,9 @@ $(call inherit-product, vendor/lineage-priv/keys/keys.mk)
 # MTK GED
 $(call soong_config_set_bool,libgui,support_mtk_ged_kpi,true)
 
+# ReFra gallery, replaces Glimpse (fetched into packages/apps/ReFra by vendorsetup.sh)
+$(call inherit-product-if-exists, packages/apps/ReFra/refra.mk)
+
 # Dolby
 ifeq ($(TARGET_INCLUDES_DOLBY),true)
 $(call inherit-product-if-exists, hardware/dolby/dolby.mk)
