@@ -108,6 +108,8 @@ public class TurboChargingFragment extends PreferenceFragment implements Prefere
     public void onPause() {
         super.onPause();
         mHandler.removeCallbacks(mChargerTick);
+        // Leaving the live page hands fresh readings to the home screen widgets.
+        ChargerWidgetProvider.updateAll(getActivity());
     }
 
     /** Carries the old preset choice over to the wattage slider. */

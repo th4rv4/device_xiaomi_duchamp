@@ -24,8 +24,9 @@ import com.xiaomi.settings.R
 /**
  * Home screen charger widget (4x2). It never runs in the background on its own: it updates
  * when the charger is plugged in or out (TurboChargingService forwards those, since they can't
- * be received from the manifest), when tapped, and about once a minute while charging through
- * a non-wakeup alarm that is cancelled as soon as the charger is unplugged.
+ * be received from the manifest), when the charging page is left, and about once a minute
+ * while charging through a non-wakeup alarm that is cancelled as soon as the charger is
+ * unplugged. Tapping it opens the charging page, which has the live 2s readings.
  */
 open class ChargerWidgetProvider : AppWidgetProvider() {
 
@@ -165,9 +166,7 @@ open class ChargerWidgetProvider : AppWidgetProvider() {
                 v.setViewVisibility(R.id.widget_speed, View.GONE)
             }
 
-            // Tapping the widget refreshes it; tapping the header opens the charging page.
-            v.setOnClickPendingIntent(R.id.widget_root, refreshIntent(context))
-            v.setOnClickPendingIntent(R.id.widget_header, openIntent(context))
+            v.setOnClickPendingIntent(R.id.widget_root, openIntent(context))
         }
 
         private fun setStat(v: RemoteViews, labelId: Int, valueId: Int, label: String, value: String) {
