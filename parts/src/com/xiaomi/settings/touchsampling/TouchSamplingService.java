@@ -45,7 +45,9 @@ public class TouchSamplingService extends Service {
     private static final String TAG = "TouchSamplingService";
 
     private static final int NOTIFICATION_ID = 3;
-    private static final String NOTIFICATION_CHANNEL_ID = "touch_sampling_tile_service_channel";
+    // A channel's importance can't change once created, so the silent one needs a new id.
+    private static final String NOTIFICATION_CHANNEL_ID = "touch_sampling_silent_channel";
+    private static final String OLD_NOTIFICATION_CHANNEL_ID = "touch_sampling_tile_service_channel";
 
     private BroadcastReceiver mScreenReceiver;
     private SharedPreferences.OnSharedPreferenceChangeListener mPreferenceChangeListener;
@@ -186,9 +188,10 @@ public class TouchSamplingService extends Service {
         NotificationChannel channel = new NotificationChannel(
                 NOTIFICATION_CHANNEL_ID,
                 getString(R.string.touch_sampling_mode_title),
-                NotificationManager.IMPORTANCE_DEFAULT
+                NotificationManager.IMPORTANCE_LOW
         );
         channel.setBlockable(true);
+        mNotificationManager.deleteNotificationChannel(OLD_NOTIFICATION_CHANNEL_ID);
         mNotificationManager.createNotificationChannel(channel);
     }
 
@@ -203,6 +206,7 @@ public class TouchSamplingService extends Service {
                 .setSmallIcon(R.drawable.ic_touch_sampling_tile)
                 .setContentIntent(pendingIntent)
                 .setOngoing(true)
+                .setOnlyAlertOnce(true)
                 .setFlag(Notification.FLAG_NO_CLEAR, true)
                 .build();
         mNotificationManager.notify(NOTIFICATION_ID, notification);
