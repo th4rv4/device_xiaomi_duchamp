@@ -88,6 +88,10 @@
         </service>
 
         <receiver
+            android:name=".turbocharging.BypassNotification$OffReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".turbocharging.ChargerWidgetProvider"
             android:label="@string/widget_charger_label"
             android:exported="true">

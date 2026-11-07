@@ -173,4 +173,9 @@
     <string name="widget_value_percent">%1$d %%</string>
     <string name="widget_volts_amps_line">%1$s · %2$s</string>
     <string name="widget_battery_temp_line">Battery %1$s</string>
+    <string name="bypass_notification_channel">Bypass Charging</string>
+    <string name="bypass_notification_title">Bypass Charging On</string>
+    <string name="bypass_notification_text">Powering the device straight from the charger</string>
+    <string name="bypass_notification_text_app">On while %1$s is open</string>
+    <string name="bypass_notification_turn_off">Turn Off</string>
 </resources>

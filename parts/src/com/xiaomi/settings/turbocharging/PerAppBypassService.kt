@@ -152,6 +152,7 @@ class PerAppBypassService : Service() {
         if (wanted && !bypassOn) {
             Log.i(TAG, "Enabling bypass charging for $foreground")
             ChargeController.setBypass(this, true)
+            BypassNotification.show(this, foreground)
             PerAppBypassStore.setAutoActive(this, true)
             activatedFor = foreground
         } else if (wanted && autoActive) {

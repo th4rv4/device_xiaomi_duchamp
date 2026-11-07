@@ -87,6 +87,11 @@ public final class ChargeController {
             Log.e(TAG, "Failed to update Bypass Charge", e);
         }
         apply(context);
+        if (isBypassEnabled()) {
+            BypassNotification.show(context, null);
+        } else {
+            BypassNotification.cancel(context);
+        }
     }
 
     /** Computes the desired constant_charge_current and writes it. */
