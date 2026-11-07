@@ -29,6 +29,7 @@
     <dimen name="m3_slider_thumb_width">6dp</dimen>
     <dimen name="m3_slider_thumb_height">36dp</dimen>
     <dimen name="m3_slider_thumb_radius">3dp</dimen>
+    <dimen name="m3_slider_thick_height">40dp</dimen>
 
     <dimen name="header_title_size">34sp</dimen>
     <dimen name="nav_pill_margin_h">16dp</dimen>

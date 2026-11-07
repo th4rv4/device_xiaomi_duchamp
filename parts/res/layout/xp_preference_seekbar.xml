@@ -93,10 +93,10 @@
 
     </LinearLayout>
 
-    <SeekBar
+    <com.xiaomi.settings.ui.ThickSeekBar
         android:id="@+id/seekbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/m3_space_s" />
+        android:layout_height="@dimen/m3_slider_thick_height"
+        android:layout_marginTop="@dimen/m3_space_m" />
 
 </LinearLayout>
