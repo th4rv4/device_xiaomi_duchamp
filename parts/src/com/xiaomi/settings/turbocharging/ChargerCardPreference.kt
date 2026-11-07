@@ -11,7 +11,6 @@ import android.widget.TextView
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.xiaomi.settings.R
-import com.xiaomi.settings.utils.FileUtils
 
 /**
  * Live charger readings for the charging page. It only reads the nodes when [refresh] is
@@ -59,8 +58,9 @@ class ChargerCardPreference @JvmOverloads constructor(
 
     fun refresh() {
         val power = power ?: return
+        val status = ChargerReader.read()
 
-        if (readInt(USB_ONLINE) != 1) {
+        if (!status.online) {
             hint?.setText(R.string.charger_hint_unplugged)
             speed?.visibility = View.GONE
             power.setText(R.string.charger_not_connected)
@@ -70,36 +70,16 @@ class ChargerCardPreference @JvmOverloads constructor(
             return
         }
 
-        // cp_master/present stays 0 on this kernel even while the pump is charging, so treat
-        // the pump as active whenever it reports a real input voltage and current.
-        val cpMillivolts = readInt(CP_VBUS)
-        val cpMilliamps = readInt(CP_IBUS)
-        val pumpActive = readInt(CP_PRESENT) == 1 ||
-            (cpMillivolts >= CP_MIN_MV && cpMilliamps >= CP_MIN_MA)
-        val type = FileUtils.readOneLine(USB_REAL_TYPE)?.trim().orEmpty().uppercase()
-        hint?.setText(
-            when {
-                pumpActive || FAST_TYPES.any { type.contains(it) } -> R.string.charger_hint_fast
-                type == "SDP" || type == "CDP" -> R.string.charger_hint_computer
-                type == "DCP" -> R.string.charger_hint_wall
-                else -> R.string.charger_hint_generic
-            }
-        )
+        hint?.setText(status.hintRes)
         speed?.visibility = View.VISIBLE
         speed?.setText(
-            if (pumpActive) R.string.charger_speed_fast else R.string.charger_speed_standard
+            if (status.pumpActive) R.string.charger_speed_fast else R.string.charger_speed_standard
         )
 
-        // While the charging chip is running it carries the charger input, so its readings
-        // are the real ones. The usb nodes read 0 during PD charging.
-        val millivolts = if (pumpActive) cpMillivolts else readInt(USB_VOLTAGE)
-        val milliamps = if (pumpActive) cpMilliamps else readInt(USB_INPUT_CURRENT)
-        val volts = if (millivolts > 0) millivolts / 1000f else -1f
-        val amps = if (milliamps >= 0) milliamps / 1000f else -1f
-
         power.textSize = 40f
-        if (volts > 0 && amps >= 0) {
-            power.text = context.getString(R.string.charger_value_power, volts * amps)
+        val watts = status.watts
+        if (watts >= 0f) {
+            power.text = context.getString(R.string.charger_value_power, watts)
             powerLabel?.visibility = View.VISIBLE
         } else {
             power.setText(R.string.battery_value_unknown)
@@ -107,20 +87,17 @@ class ChargerCardPreference @JvmOverloads constructor(
         }
         stats?.visibility = View.VISIBLE
 
-        setValue(statVoltage,
-            if (volts > 0) context.getString(R.string.charger_value_voltage, volts) else null)
-        setValue(statCurrent,
-            if (amps >= 0) context.getString(R.string.charger_value_current, amps) else null)
-
-        val portDeci = readInt(USB_CONNECTOR_TEMP)
-        setValue(statPort,
-            if (portDeci > 0) context.getString(R.string.charger_value_temperature, portDeci / 10f)
+        setValue(statVoltage, if (status.volts > 0f)
+            context.getString(R.string.charger_value_voltage, status.volts) else null)
+        setValue(statCurrent, if (status.amps >= 0f)
+            context.getString(R.string.charger_value_current, status.amps) else null)
+        setValue(statPort, if (status.portTempDeci > 0)
+            context.getString(R.string.charger_value_temperature, status.portTempDeci / 10f)
             else null)
 
-        if (pumpActive) {
-            val chip = readInt(CP_TDIE)
-            setValue(statChip,
-                if (chip > 0) context.getString(R.string.charger_value_temperature, chip.toFloat())
+        if (status.pumpActive) {
+            setValue(statChip, if (status.chipTemp > 0)
+                context.getString(R.string.charger_value_temperature, status.chipTemp.toFloat())
                 else null)
             setSub(statChip, null)
         } else {
@@ -144,30 +121,7 @@ class ChargerCardPreference @JvmOverloads constructor(
         sub.visibility = if (value == null) View.GONE else View.VISIBLE
     }
 
-    private fun readInt(path: String): Int {
-        if (!FileUtils.isFileReadable(path)) return Int.MIN_VALUE
-        return FileUtils.readOneLine(path)?.trim()?.toIntOrNull() ?: Int.MIN_VALUE
-    }
-
     companion object {
         const val REFRESH_MS = 2000L
-
-        private const val USB = "/sys/class/power_supply/usb"
-        private const val CP = "/sys/class/power_supply/cp_master"
-
-        private const val USB_ONLINE = "$USB/online"
-        private const val USB_REAL_TYPE = "$USB/real_type"
-        private const val USB_VOLTAGE = "$USB/voltage_now"
-        private const val USB_INPUT_CURRENT = "$USB/input_current_now"
-        private const val USB_CONNECTOR_TEMP = "$USB/connector_temp"
-        private const val CP_PRESENT = "$CP/present"
-        private const val CP_VBUS = "$CP/cp_vbus"
-        private const val CP_IBUS = "$CP/cp_ibus"
-        private const val CP_TDIE = "$CP/cp_tdie"
-
-        private const val CP_MIN_MV = 3000
-        private const val CP_MIN_MA = 100
-
-        private val FAST_TYPES = listOf("PD", "HVDCP", "QC")
     }
 }

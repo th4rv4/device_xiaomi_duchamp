@@ -88,6 +88,30 @@
         </service>
 
         <receiver
+            android:name=".turbocharging.ChargerWidgetProvider"
+            android:label="@string/widget_charger_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_charger_info" />
+        </receiver>
+
+        <receiver
+            android:name=".turbocharging.ChargerWidgetCompactProvider"
+            android:label="@string/widget_charger_compact_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_charger_compact_info" />
+        </receiver>
+
+        <receiver
             android:name=".BootCompletedReceiver"
             android:exported="true"
             android:permission="android.permission.RECEIVE_BOOT_COMPLETED">

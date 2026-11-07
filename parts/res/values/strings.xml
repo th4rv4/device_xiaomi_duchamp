@@ -68,7 +68,7 @@
     <string name="home_card_thermal_title">Thermal Profile</string>
     <string name="home_card_charging_title">Charging</string>
     <string name="charger_card_title">Charger</string>
-    <string name="charger_not_connected">Not connected</string>
+    <string name="charger_not_connected">Not Connected</string>
     <string name="charger_hint_unplugged">Plug in to see live readings</string>
     <string name="charger_hint_fast">Fast charger connected</string>
     <string name="charger_hint_computer">Computer or slow charger</string>
@@ -161,4 +161,15 @@
     <string name="home_touch_on">On</string>
     <string name="home_touch_auto">Auto \u00b7 %1$d apps</string>
     <string name="home_touch_off">Off</string>
+    <string name="widget_charger_label">Charger</string>
+    <string name="widget_charger_compact_label">Charger Compact</string>
+    <string name="widget_charger_description">Charger wattage, voltage, current and temperatures</string>
+    <string name="widget_charger_compact_description">Charger wattage and battery level</string>
+    <string name="widget_stat_battery">Battery</string>
+    <string name="widget_stat_battery_temp">Battery Temp</string>
+    <string name="widget_stat_port">Port</string>
+    <string name="widget_stat_chip">Chip</string>
+    <string name="widget_value_percent">%1$d %%</string>
+    <string name="widget_volts_amps_line">%1$s · %2$s</string>
+    <string name="widget_battery_temp_line">Battery %1$s</string>
 </resources>

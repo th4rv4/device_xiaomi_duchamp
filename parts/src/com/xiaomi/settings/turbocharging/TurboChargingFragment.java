@@ -63,8 +63,11 @@ public class TurboChargingFragment extends PreferenceFragment implements Prefere
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        return PageHeader.wrap(inflater, super.onCreateView(inflater, container, savedInstanceState),
-                R.string.charging_header);
+        View content = super.onCreateView(inflater, container, savedInstanceState);
+        // The charger card relayouts every refresh, which kept waking the scrollbar. The other
+        // pages hide it too.
+        getListView().setVerticalScrollBarEnabled(false);
+        return PageHeader.wrap(inflater, content, R.string.charging_header);
     }
 
     @Override
