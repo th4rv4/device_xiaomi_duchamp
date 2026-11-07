@@ -15,6 +15,7 @@ import android.content.IntentFilter
 import android.content.res.ColorStateList
 import android.os.BatteryManager
 import android.os.SystemClock
+import android.util.SizeF
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
@@ -50,6 +51,12 @@ open class ChargerWidgetProvider : AppWidgetProvider() {
         const val ACTION_REFRESH = "com.xiaomi.settings.action.CHARGER_WIDGET_REFRESH"
         private const val REFRESH_MS = 60_000L
 
+        // dp sizes for the responsive layouts; below TALL_HEIGHT the bottom row is dropped.
+        private const val FULL_MIN_WIDTH = 200f
+        private const val COMPACT_MIN_WIDTH = 90f
+        private const val SHORT_HEIGHT = 50f
+        private const val TALL_HEIGHT = 150f
+
         @JvmStatic
         fun updateAll(context: Context) {
             val app = context.applicationContext
@@ -65,9 +72,21 @@ open class ChargerWidgetProvider : AppWidgetProvider() {
 
             val status = ChargerReader.read()
             val battery = readBattery(app)
-            if (full.isNotEmpty()) manager.updateAppWidget(full, buildFull(app, status, battery))
+            // The launcher picks the largest layout that fits, so a widget squeezed to one row
+            // drops its bottom row instead of clipping it.
+            if (full.isNotEmpty()) {
+                manager.updateAppWidget(full, RemoteViews(mapOf(
+                    SizeF(FULL_MIN_WIDTH, SHORT_HEIGHT) to buildFull(app, status, battery, true),
+                    SizeF(FULL_MIN_WIDTH, TALL_HEIGHT) to buildFull(app, status, battery, false),
+                )))
+            }
             if (compact.isNotEmpty()) {
-                manager.updateAppWidget(compact, buildCompact(app, status, battery))
+                manager.updateAppWidget(compact, RemoteViews(mapOf(
+                    SizeF(COMPACT_MIN_WIDTH, SHORT_HEIGHT) to
+                        buildCompact(app, status, battery, true),
+                    SizeF(COMPACT_MIN_WIDTH, TALL_HEIGHT) to
+                        buildCompact(app, status, battery, false),
+                )))
             }
 
             if (status.online) scheduleRefresh(app) else cancelRefresh(app)
@@ -84,14 +103,30 @@ open class ChargerWidgetProvider : AppWidgetProvider() {
             return Battery(level, temp)
         }
 
-        private fun buildFull(context: Context, s: ChargerStatus, b: Battery): RemoteViews {
+        private fun buildFull(
+            context: Context, s: ChargerStatus, b: Battery, short: Boolean,
+        ): RemoteViews {
             val v = RemoteViews(context.packageName, R.layout.widget_charger)
             bindCommon(context, v, s)
+            v.setViewVisibility(R.id.widget_grid, if (short) View.GONE else View.VISIBLE)
             v.setTextViewText(R.id.widget_hint, context.getString(s.hintRes))
+
+            if (short) {
+                // One row: fold the reading into the header line so nothing gets clipped.
+                v.setViewVisibility(R.id.widget_big_row, View.GONE)
+                // Without the spacers the header centers in the single row.
+                v.setViewVisibility(R.id.widget_space1, View.GONE)
+                v.setViewVisibility(R.id.widget_space2, View.GONE)
+                v.setTextViewText(R.id.widget_hint, if (s.online) watts(context, s)
+                    else context.getString(R.string.charger_not_connected))
+                v.setTextViewTextSize(R.id.widget_hint, TypedValue.COMPLEX_UNIT_SP, 20f)
+                v.setTextColor(R.id.widget_hint, context.getColor(R.color.m3_on_surface))
+                return v
+            }
 
             if (!s.online) {
                 v.setTextViewText(R.id.widget_power, context.getString(R.string.charger_not_connected))
-                v.setTextViewTextSize(R.id.widget_power, TypedValue.COMPLEX_UNIT_SP, 24f)
+                v.setTextViewTextSize(R.id.widget_power, TypedValue.COMPLEX_UNIT_SP, 30f)
                 v.setViewVisibility(R.id.widget_power_label, View.GONE)
                 setStat(v, R.id.widget_stat1_label, R.id.widget_stat1_value,
                     context.getString(R.string.widget_stat_battery), level(context, b))
@@ -103,7 +138,7 @@ open class ChargerWidgetProvider : AppWidgetProvider() {
             }
 
             v.setTextViewText(R.id.widget_power, watts(context, s))
-            v.setTextViewTextSize(R.id.widget_power, TypedValue.COMPLEX_UNIT_SP, 38f)
+            v.setTextViewTextSize(R.id.widget_power, TypedValue.COMPLEX_UNIT_SP, 44f)
             v.setViewVisibility(R.id.widget_power_label,
                 if (s.watts >= 0f) View.VISIBLE else View.GONE)
             setStat(v, R.id.widget_stat1_label, R.id.widget_stat1_value,
@@ -122,18 +157,22 @@ open class ChargerWidgetProvider : AppWidgetProvider() {
             return v
         }
 
-        private fun buildCompact(context: Context, s: ChargerStatus, b: Battery): RemoteViews {
+        private fun buildCompact(
+            context: Context, s: ChargerStatus, b: Battery, short: Boolean,
+        ): RemoteViews {
             val v = RemoteViews(context.packageName, R.layout.widget_charger_compact)
             bindCommon(context, v, s)
+            v.setViewVisibility(R.id.widget_bottom, if (short) View.GONE else View.VISIBLE)
 
+            // The big text autosizes to the width, so no fixed sizes here.
             if (!s.online) {
                 v.setTextViewText(R.id.widget_power, context.getString(R.string.charger_not_connected))
-                v.setTextViewTextSize(R.id.widget_power, TypedValue.COMPLEX_UNIT_SP, 18f)
-                v.setTextViewText(R.id.widget_sub,
-                    context.getString(R.string.widget_battery_temp_line, batteryTemp(context, b)))
+                v.setTextViewText(R.id.widget_sub, if (short)
+                    context.getString(R.string.widget_volts_amps_line,
+                        level(context, b), batteryTemp(context, b))
+                    else context.getString(R.string.widget_battery_temp_line, batteryTemp(context, b)))
             } else {
                 v.setTextViewText(R.id.widget_power, watts(context, s))
-                v.setTextViewTextSize(R.id.widget_power, TypedValue.COMPLEX_UNIT_SP, 30f)
                 v.setTextViewText(R.id.widget_sub, context.getString(
                     R.string.widget_volts_amps_line, volts(context, s), amps(context, s)))
             }
