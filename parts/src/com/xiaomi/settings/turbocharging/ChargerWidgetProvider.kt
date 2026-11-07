@@ -56,6 +56,7 @@ open class ChargerWidgetProvider : AppWidgetProvider() {
         private const val COMPACT_MIN_WIDTH = 90f
         private const val SHORT_HEIGHT = 50f
         private const val TALL_HEIGHT = 150f
+        private const val SHORT_PADDING_DP = 12f
 
         @JvmStatic
         fun updateAll(context: Context) {
@@ -163,6 +164,14 @@ open class ChargerWidgetProvider : AppWidgetProvider() {
             val v = RemoteViews(context.packageName, R.layout.widget_charger_compact)
             bindCommon(context, v, s)
             v.setViewVisibility(R.id.widget_bottom, if (short) View.GONE else View.VISIBLE)
+            if (short) {
+                // A 2x1 cell on a 5x6 grid is only ~115dp tall: keep the header and the big
+                // reading, and drop the second line instead of letting it clip.
+                val pad = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, SHORT_PADDING_DP,
+                    context.resources.displayMetrics).toInt()
+                v.setViewPadding(R.id.widget_root, pad, pad, pad, pad)
+                v.setViewVisibility(R.id.widget_sub, View.GONE)
+            }
 
             // The big text autosizes to the width, so no fixed sizes here.
             if (!s.online) {
