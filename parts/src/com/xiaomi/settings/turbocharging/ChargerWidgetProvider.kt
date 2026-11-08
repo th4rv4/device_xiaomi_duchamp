@@ -15,6 +15,8 @@ import android.content.IntentFilter
 import android.content.res.ColorStateList
 import android.os.BatteryManager
 import android.os.SystemClock
+import android.os.UserManager
+import android.util.Log
 import android.util.SizeF
 import android.util.TypedValue
 import android.view.View
@@ -49,6 +51,7 @@ open class ChargerWidgetProvider : AppWidgetProvider() {
 
     companion object {
         const val ACTION_REFRESH = "com.xiaomi.settings.action.CHARGER_WIDGET_REFRESH"
+        private const val TAG = "ChargerWidget"
         private const val REFRESH_MS = 60_000L
 
         // dp sizes for the responsive layouts; below TALL_HEIGHT the bottom row is dropped.
@@ -61,10 +64,21 @@ open class ChargerWidgetProvider : AppWidgetProvider() {
         @JvmStatic
         fun updateAll(context: Context) {
             val app = context.applicationContext
+            // XiaomiParts starts at LOCKED_BOOT_COMPLETED, before the user unlocks, and the
+            // widget service throws until then. TurboChargingService updates again on unlock.
+            if (app.getSystemService(UserManager::class.java)?.isUserUnlocked != true) return
             val manager = AppWidgetManager.getInstance(app)
-            val full = manager.getAppWidgetIds(ComponentName(app, ChargerWidgetProvider::class.java))
-            val compact = manager.getAppWidgetIds(
-                ComponentName(app, ChargerWidgetCompactProvider::class.java))
+            val full: IntArray
+            val compact: IntArray
+            try {
+                full = manager.getAppWidgetIds(
+                    ComponentName(app, ChargerWidgetProvider::class.java))
+                compact = manager.getAppWidgetIds(
+                    ComponentName(app, ChargerWidgetCompactProvider::class.java))
+            } catch (e: IllegalStateException) {
+                Log.w(TAG, "Widgets not available yet", e)
+                return
+            }
 
             if (full.isEmpty() && compact.isEmpty()) {
                 cancelRefresh(app)

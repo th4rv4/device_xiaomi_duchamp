@@ -48,6 +48,10 @@ public class TurboChargingService extends Service {
             if (Intent.ACTION_POWER_DISCONNECTED.equals(intent.getAction())) {
                 disableBypassIfActive();
             }
+            if (Intent.ACTION_USER_UNLOCKED.equals(intent.getAction())) {
+                ChargerWidgetProvider.updateAll(context);
+                return;
+            }
             mHandler.removeCallbacks(mWidgetUpdate);
             ChargerWidgetProvider.updateAll(context);
             if (Intent.ACTION_POWER_CONNECTED.equals(intent.getAction())) {
@@ -75,6 +79,8 @@ public class TurboChargingService extends Service {
 
         IntentFilter powerFilter = new IntentFilter(Intent.ACTION_POWER_DISCONNECTED);
         powerFilter.addAction(Intent.ACTION_POWER_CONNECTED);
+        // Widgets can't be updated before unlock (the service starts at locked boot).
+        powerFilter.addAction(Intent.ACTION_USER_UNLOCKED);
         registerReceiver(mPowerReceiver, powerFilter);
         ChargerWidgetProvider.updateAll(this);
 
