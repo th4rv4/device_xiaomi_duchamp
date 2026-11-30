@@ -4,6 +4,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import os
+from unittest.mock import patch
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -35,6 +38,18 @@ lib_fixups: lib_fixups_user_type = {
      'vendor.mediatek.hardware.camera.isphal-V1-ndk',
      'vendor.mediatek.hardware.videotelephony-V1-ndk'): lib_fixup_vendor_suffix,
 }
+
+
+def miuicamera_patch(ctx, file, file_path, *args, **kwargs):
+    count = int(os.environ.get('GIT_CONFIG_COUNT', '0'))
+
+    with patch.dict(os.environ, {
+        'GIT_CONFIG_COUNT': str(count + 1),
+        f'GIT_CONFIG_KEY_{count}': 'core.quotePath',
+        f'GIT_CONFIG_VALUE_{count}': 'false',
+    }):
+        blob_fixup().apktool_patch('blob-patches/MIUICamera/').run(
+            ctx, file, file_path)
 
 
 blob_fixups: blob_fixups_user_type = {
@@ -240,8 +255,8 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/app/EngineerMode/EngineerMode.apk': blob_fixup()
         .apktool_patch('blob-patches/EngineerMode/'),
 
-     'system_ext/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
-        .apktool_patch('blob-patches/MIUICamera/'),
+    'system_ext/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
+        .call(miuicamera_patch, need_tmp_dir=False),
 
     'vendor/etc/init/tee-supplicant.rc': blob_fixup()
         .regex_replace('chown system system /dev/ufs-bsg0', 'chown root system /dev/ufs-bsg0'),
