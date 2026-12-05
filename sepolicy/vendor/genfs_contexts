@@ -10,6 +10,21 @@ genfscon sysfs /devices/platform/11f01000.i2c/i2c-5/5-0034/11f01000.i2c:mt6375@3
 genfscon sysfs /devices/platform/pd-adapter/Charging_Adapter                                             u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/11f01000.i2c/i2c-5/5-0034/11f01000.i2c:mt6375@34:mtk-gauge/power_supply/battery/constant_charge_current  u:object_r:sysfs_pwrinfo:s0
 
+# XiaomiParts battery card and charger widgets
+genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-0055/power_supply/bms/soh                   u:object_r:sysfs_pwrinfo:s0
+genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-0055/power_supply/bms/cycle_count           u:object_r:sysfs_pwrinfo:s0
+genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-0055/power_supply/bms/charge_full           u:object_r:sysfs_pwrinfo:s0
+genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-0055/power_supply/bms/charge_full_design    u:object_r:sysfs_pwrinfo:s0
+genfscon sysfs /devices/platform/charger/power_supply/usb/online                                    u:object_r:sysfs_pwrinfo:s0
+genfscon sysfs /devices/platform/charger/power_supply/usb/real_type                                 u:object_r:sysfs_pwrinfo:s0
+genfscon sysfs /devices/platform/charger/power_supply/usb/voltage_now                               u:object_r:sysfs_pwrinfo:s0
+genfscon sysfs /devices/platform/charger/power_supply/usb/input_current_now                         u:object_r:sysfs_pwrinfo:s0
+genfscon sysfs /devices/platform/charger/power_supply/usb/connector_temp                            u:object_r:sysfs_pwrinfo:s0
+genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-006f/power_supply/cp_master/present         u:object_r:sysfs_pwrinfo:s0
+genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-006f/power_supply/cp_master/cp_vbus         u:object_r:sysfs_pwrinfo:s0
+genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-006f/power_supply/cp_master/cp_ibus         u:object_r:sysfs_pwrinfo:s0
+genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-006f/power_supply/cp_master/cp_tdie         u:object_r:sysfs_pwrinfo:s0
+
 # Core Control
 genfscon sysfs /devices/system/cpu/cpu[0-7]/online                                                       u:object_r:vendor_sysfs_corecontrol:s0
 

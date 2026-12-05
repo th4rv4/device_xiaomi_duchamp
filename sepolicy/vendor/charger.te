@@ -1,0 +1,2 @@
+# Battery and charger nodes relabelled to sysfs_pwrinfo for XiaomiParts
+r_dir_file(charger_type, sysfs_pwrinfo)

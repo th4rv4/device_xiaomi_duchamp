@@ -1,1 +1,4 @@
 hal_client_domain(system_server, vendor_hal_citsensorservice_xiaomi)
+
+# Battery and charger nodes relabelled to sysfs_pwrinfo for XiaomiParts
+r_dir_file(system_server, sysfs_pwrinfo)
