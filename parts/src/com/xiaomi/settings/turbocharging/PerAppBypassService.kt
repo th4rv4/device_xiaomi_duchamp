@@ -22,6 +22,7 @@ import android.util.Log
 import androidx.preference.PreferenceManager
 
 import com.xiaomi.settings.utils.ForegroundApp
+import com.xiaomi.settings.utils.ForegroundWatcher
 
 /**
  * Turns bypass charging on while a selected app is in the foreground and a charger is
@@ -46,6 +47,10 @@ class PerAppBypassService : Service() {
             if (screenOn && pluggedIn) evaluate()
             handler.postDelayed(this, POLL_INTERVAL_MS)
         }
+    }
+
+    private val foregroundListener = ForegroundWatcher.Listener {
+        if (screenOn && pluggedIn) evaluate()
     }
 
     private val receiver = object : BroadcastReceiver() {
@@ -103,6 +108,7 @@ class PerAppBypassService : Service() {
             .registerOnSharedPreferenceChangeListener(prefListener)
 
         handler.post(tick)
+        ForegroundWatcher.register(this, foregroundListener)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -113,6 +119,7 @@ class PerAppBypassService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         handler.removeCallbacksAndMessages(null)
+        ForegroundWatcher.unregister(foregroundListener)
         unregisterReceiver(receiver)
         PreferenceManager.getDefaultSharedPreferences(this)
             .unregisterOnSharedPreferenceChangeListener(prefListener)

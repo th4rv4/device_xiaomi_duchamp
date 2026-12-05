@@ -37,6 +37,7 @@ import androidx.preference.PreferenceManager;
 import com.xiaomi.settings.R;
 import com.xiaomi.settings.utils.FileUtils;
 import com.xiaomi.settings.utils.ForegroundApp;
+import com.xiaomi.settings.utils.ForegroundWatcher;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -56,6 +57,8 @@ public class TouchSamplingService extends Service {
     private Runnable mPollRunnable;
     private NotificationManager mNotificationManager;
     private boolean mLastEffectiveState = false;
+    private final ForegroundWatcher.Listener mForegroundListener =
+            packageName -> updateEffectiveStateAndApply();
 
     @Override
     public void onCreate() {
@@ -89,6 +92,7 @@ public class TouchSamplingService extends Service {
             }
         };
         mHandler.post(mPollRunnable);
+        ForegroundWatcher.register(this, mForegroundListener);
     }
 
     @Override
@@ -117,6 +121,7 @@ public class TouchSamplingService extends Service {
         if (mHandler != null && mPollRunnable != null) {
             mHandler.removeCallbacks(mPollRunnable);
         }
+        ForegroundWatcher.unregister(mForegroundListener);
         applyTouchSamplingRate(0);
         cancelNotification();
     }

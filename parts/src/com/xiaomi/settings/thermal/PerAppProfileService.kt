@@ -22,6 +22,7 @@ import com.xiaomi.settings.thermal.ThermalProfileFragment.Companion.THERMAL_PROF
 import com.xiaomi.settings.thermal.ThermalProfileFragment.Companion.THERMAL_PROFILE_PATH
 import com.xiaomi.settings.utils.FileUtils
 import com.xiaomi.settings.utils.ForegroundApp
+import com.xiaomi.settings.utils.ForegroundWatcher
 
 class PerAppProfileService : Service() {
 
@@ -30,10 +31,11 @@ class PerAppProfileService : Service() {
     private var overrideActive = false
     private var screenOn = true
 
-    private val tick = object : Runnable {
-        override fun run() {
-            if (screenOn) checkForeground(force = false)
-            handler.postDelayed(this, POLL_INTERVAL_MS)
+    private val foregroundListener = ForegroundWatcher.Listener { packageName ->
+        if (screenOn && PerAppProfileStore.isEnabled(this) &&
+                packageName != lastForegroundPackage) {
+            lastForegroundPackage = packageName
+            applyForPackage(packageName)
         }
     }
 
@@ -91,7 +93,7 @@ class PerAppProfileService : Service() {
         androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
             .registerOnSharedPreferenceChangeListener(prefListener)
 
-        handler.post(tick)
+        ForegroundWatcher.register(this, foregroundListener)
         checkForeground(force = true)
     }
 
@@ -103,6 +105,7 @@ class PerAppProfileService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         handler.removeCallbacksAndMessages(null)
+        ForegroundWatcher.unregister(foregroundListener)
         unregisterReceiver(screenStateReceiver)
         androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
             .unregisterOnSharedPreferenceChangeListener(prefListener)
@@ -155,8 +158,6 @@ class PerAppProfileService : Service() {
     }
 
     companion object {
-        private const val POLL_INTERVAL_MS = 1500L
-
         fun start(context: Context) {
             try {
                 context.startServiceAsUser(
