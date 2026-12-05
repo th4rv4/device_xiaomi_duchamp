@@ -11,6 +11,7 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import androidx.preference.PreferenceManager
 import com.xiaomi.settings.R
+import com.xiaomi.settings.utils.ChangeToast
 import com.xiaomi.settings.utils.FileUtils
 
 class ThermalProfileTileService : TileService() {
@@ -77,5 +78,6 @@ class ThermalProfileTileService : TileService() {
         }
         applyProfile(newThermalProfile)
         updateUI(newThermalProfile)
+        ChangeToast.thermal(this, newThermalProfile)
     }
 }

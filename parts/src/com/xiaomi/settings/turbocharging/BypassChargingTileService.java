@@ -19,6 +19,8 @@ package com.xiaomi.settings.turbocharging;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 
+import com.xiaomi.settings.utils.ChangeToast;
+
 public class BypassChargingTileService extends TileService {
 
     @Override
@@ -30,7 +32,9 @@ public class BypassChargingTileService extends TileService {
     @Override
     public void onClick() {
         super.onClick();
-        ChargeController.setBypass(this, !ChargeController.isBypassEnabled());
+        boolean enable = !ChargeController.isBypassEnabled();
+        ChargeController.setBypass(this, enable);
+        ChangeToast.bypass(this, enable);
         updateTile();
     }
 

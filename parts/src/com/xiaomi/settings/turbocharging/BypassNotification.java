@@ -15,6 +15,7 @@ import android.content.pm.PackageManager;
 
 import com.xiaomi.settings.PartsActivity;
 import com.xiaomi.settings.R;
+import com.xiaomi.settings.utils.ChangeToast;
 
 /**
  * Ongoing notification while bypass charging is on, like the touch boost one. Shown and
@@ -84,6 +85,7 @@ public final class BypassNotification {
         @Override
         public void onReceive(Context context, Intent intent) {
             ChargeController.setBypass(context, false);
+            ChangeToast.bypass(context, false);
         }
     }
 }

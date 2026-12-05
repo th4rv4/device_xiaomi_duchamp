@@ -24,6 +24,7 @@ import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 
 import com.xiaomi.settings.R;
+import com.xiaomi.settings.utils.ChangeToast;
 
 public class TouchSamplingTileService extends TileService {
 
@@ -39,6 +40,7 @@ public class TouchSamplingTileService extends TileService {
                 TouchSamplingFragment.SHARED_HTSR, Context.MODE_PRIVATE);
         boolean enabled = prefs.getBoolean(TouchSamplingFragment.PREF_HTSR_STATE, false);
         prefs.edit().putBoolean(TouchSamplingFragment.PREF_HTSR_STATE, !enabled).apply();
+        ChangeToast.touch(this, !enabled);
 
         boolean main = !enabled;
         boolean auto = prefs.getBoolean(TouchSamplingFragment.PREF_HTSR_AUTO, true);

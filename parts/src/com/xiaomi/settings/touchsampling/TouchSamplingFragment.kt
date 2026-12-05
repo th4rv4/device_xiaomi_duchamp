@@ -16,6 +16,7 @@ import android.widget.Switch
 import android.widget.TextView
 
 import com.xiaomi.settings.R
+import com.xiaomi.settings.utils.ChangeToast
 import com.xiaomi.settings.utils.FileUtils
 
 class TouchSamplingFragment : Fragment() {
@@ -43,6 +44,7 @@ class TouchSamplingFragment : Fragment() {
         prefsMaster.setOnCheckedChangeListener { _, checked ->
             shared.edit().putBoolean(PREF_HTSR_STATE, checked).apply()
             syncServiceState(activity)
+            ChangeToast.touch(activity, checked)
         }
 
         view.findViewById<View>(R.id.card_touch_per_app).setOnClickListener {

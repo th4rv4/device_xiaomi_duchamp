@@ -21,6 +21,7 @@ import android.util.Log
 
 import androidx.preference.PreferenceManager
 
+import com.xiaomi.settings.utils.ChangeToast
 import com.xiaomi.settings.utils.ForegroundApp
 import com.xiaomi.settings.utils.ForegroundWatcher
 
@@ -160,6 +161,7 @@ class PerAppBypassService : Service() {
             Log.i(TAG, "Enabling bypass charging for $foreground")
             ChargeController.setBypass(this, true)
             BypassNotification.show(this, foreground)
+            ChangeToast.bypass(this, true, foreground)
             PerAppBypassStore.setAutoActive(this, true)
             activatedFor = foreground
         } else if (wanted && autoActive) {
@@ -167,6 +169,7 @@ class PerAppBypassService : Service() {
         } else if (!wanted && autoActive) {
             Log.i(TAG, "Disabling bypass charging, $foreground is not selected")
             ChargeController.setBypass(this, false)
+            ChangeToast.bypass(this, false)
             PerAppBypassStore.setAutoActive(this, false)
             activatedFor = null
         }

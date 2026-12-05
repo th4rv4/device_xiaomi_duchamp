@@ -35,6 +35,7 @@ import android.util.Log;
 import androidx.preference.PreferenceManager;
 
 import com.xiaomi.settings.R;
+import com.xiaomi.settings.utils.ChangeToast;
 import com.xiaomi.settings.utils.FileUtils;
 import com.xiaomi.settings.utils.ForegroundApp;
 import com.xiaomi.settings.utils.ForegroundWatcher;
@@ -57,6 +58,8 @@ public class TouchSamplingService extends Service {
     private Runnable mPollRunnable;
     private NotificationManager mNotificationManager;
     private boolean mLastEffectiveState = false;
+    // No toast for the state the service finds when it starts (e.g. at boot).
+    private boolean mStateKnown = false;
     private final ForegroundWatcher.Listener mForegroundListener =
             packageName -> updateEffectiveStateAndApply();
 
@@ -169,8 +172,14 @@ public class TouchSamplingService extends Service {
             } else {
                 cancelNotification();
             }
+            // Switching the main toggle shows its own toast; this covers the per-app changes.
+            if (mStateKnown && !isMainEnabled(this)) {
+                ChangeToast.touch(this, effectiveState,
+                        effectiveState ? ForegroundApp.INSTANCE.detect(this) : null);
+            }
             mLastEffectiveState = effectiveState;
         }
+        mStateKnown = true;
     }
 
     private void applyTouchSamplingRate(int state) {

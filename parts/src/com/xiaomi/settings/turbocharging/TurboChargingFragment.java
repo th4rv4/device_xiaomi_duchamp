@@ -35,6 +35,7 @@ import androidx.preference.SwitchPreferenceCompat;
 
 import com.xiaomi.settings.R;
 import com.xiaomi.settings.ui.PageHeader;
+import com.xiaomi.settings.utils.ChangeToast;
 
 public class TurboChargingFragment extends PreferenceFragment implements Preference.OnPreferenceChangeListener {
 
@@ -165,5 +166,6 @@ public class TurboChargingFragment extends PreferenceFragment implements Prefere
 
     private void updateBypassCharging(boolean enabled) {
         ChargeController.setBypass(getActivity(), enabled);
+        ChangeToast.bypass(getActivity(), enabled);
     }
 }

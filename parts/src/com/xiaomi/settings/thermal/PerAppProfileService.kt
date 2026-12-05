@@ -20,6 +20,7 @@ import android.os.UserHandle
 import com.xiaomi.settings.thermal.ThermalProfileFragment.Companion.PREF_THERMAL_PROFILE
 import com.xiaomi.settings.thermal.ThermalProfileFragment.Companion.THERMAL_PROFILE_DEFAULT
 import com.xiaomi.settings.thermal.ThermalProfileFragment.Companion.THERMAL_PROFILE_PATH
+import com.xiaomi.settings.utils.ChangeToast
 import com.xiaomi.settings.utils.FileUtils
 import com.xiaomi.settings.utils.ForegroundApp
 import com.xiaomi.settings.utils.ForegroundWatcher
@@ -133,7 +134,9 @@ class PerAppProfileService : Service() {
                     PerAppProfileStore.setBaseProfile(this, current)
                 }
             }
+            val previous = FileUtils.readLineInt(THERMAL_PROFILE_PATH)
             FileUtils.writeLine(THERMAL_PROFILE_PATH, mapped)
+            if (previous != mapped) ChangeToast.thermal(this, mapped, packageName)
             overrideActive = true
             PerAppProfileStore.setOverrideActive(this, true)
         } else if (overrideActive) {
@@ -148,7 +151,9 @@ class PerAppProfileService : Service() {
 
     private fun restoreBaseProfile() {
         val base = PerAppProfileStore.baseProfile(this, THERMAL_PROFILE_DEFAULT)
+        val previous = FileUtils.readLineInt(THERMAL_PROFILE_PATH)
         FileUtils.writeLine(THERMAL_PROFILE_PATH, base)
+        if (previous != base) ChangeToast.thermal(this, base)
         androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
             .edit()
             .putString(PREF_THERMAL_PROFILE, base.toString())

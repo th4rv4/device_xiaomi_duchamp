@@ -26,6 +26,7 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import com.xiaomi.settings.R
+import com.xiaomi.settings.utils.ChangeToast
 import com.xiaomi.settings.utils.FileUtils
 import com.xiaomi.settings.thermal.PerAppProfileStore
 
@@ -180,9 +181,11 @@ class ThermalProfileFragment : Fragment(),
     }
 
     private fun selectProfile(profile: Int) {
+        val previous = FileUtils.readLineInt(THERMAL_PROFILE_PATH)
         FileUtils.writeLine(THERMAL_PROFILE_PATH, profile)
         mSharedPrefs.edit().putString(PREF_THERMAL_PROFILE, profile.toString()).apply()
         updateUi(profile)
+        if (previous != profile) ChangeToast.thermal(activity, profile)
     }
 
     private fun syncFromSysfs() {

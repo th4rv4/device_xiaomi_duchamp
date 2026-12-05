@@ -178,4 +178,18 @@
     <string name="bypass_notification_text">Powering the device straight from the charger</string>
     <string name="bypass_notification_text_app">On while %1$s is open</string>
     <string name="bypass_notification_turn_off">Turn Off</string>
+
+    <!-- Change toasts -->
+    <string name="toast_thermal_profile">Thermal Profile: %1$s</string>
+    <string name="toast_thermal_profile_short">%1$s Profile</string>
+    <string name="toast_bypass_on">Bypass Charging On</string>
+    <string name="toast_bypass_off">Bypass Charging Off</string>
+    <string name="toast_bypass_on_short">Bypass On</string>
+    <string name="toast_bypass_off_short">Bypass Off</string>
+    <string name="toast_touch_on">Touch Sampling On</string>
+    <string name="toast_touch_off">Touch Sampling Off</string>
+    <!-- A single change made for an app, e.g. "Thermal Profile: Game for CODM" -->
+    <string name="toast_for_app">%1$s for %2$s</string>
+    <!-- Several changes made for an app, e.g. "CODM: Game Profile · Bypass On" -->
+    <string name="toast_app_prefix">%1$s: %2$s</string>
 </resources>
