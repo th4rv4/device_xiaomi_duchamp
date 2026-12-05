@@ -21,8 +21,9 @@ allow platform_app_36 vendor_camera_data_file:file { getattr open read };
 allow platform_app_36 app_data_file:file execute;
 
 # MIUI Camera
-hal_client_domain(platform_app_36, hal_camera)
-hal_client_domain(platform_app_36, hal_graphics_allocator)
+typeattribute platform_app_36 halclientdomain;
+typeattribute platform_app_36 hal_camera_client;
+typeattribute platform_app_36 hal_graphics_allocator_client;
 typeattribute platform_app_36 vendor_hal_citsensorservice_xiaomi_client;
 
 # Allow platform_app_36 to read vendor camera properties
