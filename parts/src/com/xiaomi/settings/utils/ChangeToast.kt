@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.widget.Toast
 
 import com.xiaomi.settings.R
@@ -27,6 +28,7 @@ object ChangeToast {
 
     private class Change(val full: String, val short: String)
 
+    private const val TAG = "ChangeToast"
     private const val MERGE_WINDOW_MS = 400L
     private const val SEPARATOR = " · "
 
@@ -75,6 +77,7 @@ object ChangeToast {
         val app = context.applicationContext
         handler.post {
             appContext = app
+            Log.i(TAG, "change $kind: $full" + (forPackage?.let { " (for $it)" } ?: ""))
             // The latest change of a kind wins, e.g. the same switch reported from two places.
             pending.remove(kind)
             pending[kind] = Change(full, short)
@@ -102,6 +105,7 @@ object ChangeToast {
             else joined
         }
 
+        Log.i(TAG, "show: $text")
         shown?.cancel()
         shown = Toast.makeText(context, text, Toast.LENGTH_SHORT).also { it.show() }
     }

@@ -28,6 +28,8 @@ object ForegroundWatcher {
     private val handler = Handler(Looper.getMainLooper())
     private val listeners = LinkedHashSet<Listener>()
     private var appContext: Context? = null
+    // Read from other threads too (touch sampling's file observer).
+    @Volatile
     private var current: String? = null
 
     private val tick = object : Runnable {
@@ -36,6 +38,14 @@ object ForegroundWatcher {
             handler.postDelayed(this, POLL_INTERVAL_MS)
         }
     }
+
+    /**
+     * The foreground app as of the last check, or null before the first one. Per-app
+     * features read this in their own periodic checks instead of looking the app up
+     * themselves, so an app switch only takes effect when every listener is told at once.
+     */
+    @JvmStatic
+    fun current(): String? = current
 
     /** Must be called on the main thread. */
     @JvmStatic

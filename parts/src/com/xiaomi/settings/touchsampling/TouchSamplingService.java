@@ -175,7 +175,7 @@ public class TouchSamplingService extends Service {
             // Switching the main toggle shows its own toast; this covers the per-app changes.
             if (mStateKnown && !isMainEnabled(this)) {
                 ChangeToast.touch(this, effectiveState,
-                        effectiveState ? ForegroundApp.INSTANCE.detect(this) : null);
+                        effectiveState ? getForegroundApp(this) : null);
             }
             mLastEffectiveState = effectiveState;
         }
@@ -257,7 +257,10 @@ public class TouchSamplingService extends Service {
     }
 
     private static String getForegroundApp(Context context) {
-        // Shared with per-app thermal and bypass: ignores floating windows over the app.
-        return ForegroundApp.INSTANCE.detect(context);
+        // The shared watcher's view, so the periodic check here never acts on an app switch
+        // before thermal and bypass hear about it. Falls back to a direct look-up before the
+        // watcher's first check. Ignores floating windows over the app.
+        String current = ForegroundWatcher.current();
+        return current != null ? current : ForegroundApp.INSTANCE.detect(context);
     }
 }

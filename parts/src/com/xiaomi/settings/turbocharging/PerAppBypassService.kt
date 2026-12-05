@@ -139,7 +139,9 @@ class PerAppBypassService : Service() {
             return
         }
 
-        val foreground = ForegroundApp.detect(this) ?: return
+        // The shared watcher's view, so this periodic check never acts on an app switch
+        // before thermal and touch sampling hear about it.
+        val foreground = ForegroundWatcher.current() ?: ForegroundApp.detect(this) ?: return
 
         val selected = foreground in PerAppBypassStore.getApps(this)
         val bypassOn = ChargeController.isBypassEnabled()
