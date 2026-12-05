@@ -10,13 +10,6 @@ cc_library {
 }
 
 cc_library_shared {
-    name: "libbluetooth_audio_session_aidl_mtk_shim",
-    srcs: ["libbluetooth_audio_session_aidl_shim.cpp"],
-    shared_libs: ["libdl"],
-    vendor: true,
-}
-
-cc_library_shared {
     name: "liboemcrypto_shim",
     srcs: ["liboemcrypto_shim.cpp"],
     vendor: true,

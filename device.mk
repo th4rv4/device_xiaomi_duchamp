@@ -88,8 +88,7 @@ TARGET_SCREEN_WIDTH := 1220
 
 # Bluetooth
 PRODUCT_PACKAGES += \
-    android.hardware.bluetooth-service.mediatek \
-    libbluetooth_audio_session_aidl_mtk_shim
+    android.hardware.bluetooth-service.mediatek
 
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth_le.prebuilt.xml \
